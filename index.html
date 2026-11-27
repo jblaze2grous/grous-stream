@@ -192,6 +192,33 @@
 
 <div class="wrap">
 
+  <!-- YOUTUBE / MY CREATORS -->
+  <section class="panel" style="margin-top:14px" aria-labelledby="ytH">
+    <h3 id="ytH">▶ Your creators — YouTube</h3>
+    <p>The latest uploads from creators who post full-length films free and legally — on YouTube. Filter by creator, or show only the uploads that play in the built-in player. The rest play right here too, inside each platform's <strong style="color:var(--text)">official embedded player</strong> — badged <strong style="color:var(--text)">“Plays with ads”</strong> before you tap. The player is served exactly as the platform serves it: their ads run, the creator gets paid, and if an ad is skippable on the platform, its own Skip button is right there working — this app never strips ads out and never blocks the skip.</p>
+    <p>Sign in with Google and this feed becomes yours: GrousStream pulls the channels you subscribe to and lines up their most recent uploads, newest first — filter by creator with the chips below. Sign-in runs through Google's own popup (this page never sees your password), asks only for read-only access to your YouTube account, and your sign-in is remembered in this browser — the access token and its expiry are stored in local storage, with your subscription feed cached there too, so a reload doesn't sign you out. Sign out clears all of it. Until you sign in, the starter creator list below stays up.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <button class="btn-small accent" id="btnYtSignIn" type="button">Sign in with YouTube</button>
+      <button class="btn-small hidden" id="btnYtRefresh" type="button">↻ Refresh my feed</button>
+      <button class="btn-small hidden" id="btnYtSignOut" type="button">Sign out</button>
+      <span id="ytStatus" role="status" style="color:var(--muted);font-size:13px">Not signed in — showing the starter creator feed.</span>
+    </div>
+    <!-- RECENTLY UPLOADED (Fix 3) — the signed-in user's own recent uploads,
+         newest first. This section NEVER shows the starter feed: signed out
+         it says so in one line; on a failed fetch it shows the error here. -->
+    <div id="recentSection" style="margin-top:16px">
+      <h3 id="recentH" style="margin:0 0 4px;font-size:15.5px">&#9654; Recently uploaded <small style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--faint);font-weight:500;letter-spacing:.08em;text-transform:uppercase">From your subscriptions &middot; newest first</small></h3>
+      <p id="recentStatus" role="status" style="color:var(--muted);font-size:13px;margin:0 0 10px">Sign in with YouTube to see recent uploads from your subscriptions.</p>
+      <div id="recentList"></div>
+    </div>
+    <div class="genres" id="creatorChips" aria-label="Creator filter" style="padding-top:14px"></div>
+    <div style="margin-top:10px">
+      <button class="pillbtn" id="btnFeedInApp" type="button" aria-pressed="false">▶ Plays in-app only</button>
+    </div>
+    <div class="grid" id="feedGrid" style="margin-top:14px"></div>
+    <div class="empty hidden" id="feedEmpty">No uploads match that filter.</div>
+  </section>
+
   <!-- HERO -->
   <section class="hero" id="hero">
     <div class="hero-art"></div>
@@ -246,33 +273,6 @@
     <button class="btn-small accent" id="btnWhyFilter" type="button">▶ Show only titles that play in-app</button>
   </section>
 
-  <!-- YOUTUBE / MY CREATORS -->
-  <section class="panel" style="margin-top:14px" aria-labelledby="ytH">
-    <h3 id="ytH">▶ Your creators — YouTube</h3>
-    <p>The latest uploads from creators who post full-length films free and legally — on YouTube. Filter by creator, or show only the uploads that play in the built-in player. The rest play right here too, inside each platform's <strong style="color:var(--text)">official embedded player</strong> — badged <strong style="color:var(--text)">“Plays with ads”</strong> before you tap. The player is served exactly as the platform serves it: their ads run, the creator gets paid, and if an ad is skippable on the platform, its own Skip button is right there working — this app never strips ads out and never blocks the skip.</p>
-    <p>Sign in with Google and this feed becomes yours: GrousStream pulls the channels you subscribe to and lines up their most recent uploads, newest first — filter by creator with the chips below. Sign-in runs through Google's own popup (this page never sees your password), asks only for read-only access to your YouTube account, and your sign-in is remembered in this browser — the access token and its expiry are stored in local storage, with your subscription feed cached there too, so a reload doesn't sign you out. Sign out clears all of it. Until you sign in, the starter creator list below stays up.</p>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-      <button class="btn-small accent" id="btnYtSignIn" type="button">Sign in with YouTube</button>
-      <button class="btn-small hidden" id="btnYtRefresh" type="button">↻ Refresh my feed</button>
-      <button class="btn-small hidden" id="btnYtSignOut" type="button">Sign out</button>
-      <span id="ytStatus" role="status" style="color:var(--muted);font-size:13px">Not signed in — showing the starter creator feed.</span>
-    </div>
-    <!-- RECENTLY UPLOADED (Fix 3) — the signed-in user's own recent uploads,
-         newest first. This section NEVER shows the starter feed: signed out
-         it says so in one line; on a failed fetch it shows the error here. -->
-    <div id="recentSection" style="margin-top:16px">
-      <h3 id="recentH" style="margin:0 0 4px;font-size:15.5px">&#9654; Recently uploaded <small style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--faint);font-weight:500;letter-spacing:.08em;text-transform:uppercase">From your subscriptions &middot; newest first</small></h3>
-      <p id="recentStatus" role="status" style="color:var(--muted);font-size:13px;margin:0 0 10px">Sign in with YouTube to see recent uploads from your subscriptions.</p>
-      <div id="recentList"></div>
-    </div>
-    <div class="genres" id="creatorChips" aria-label="Creator filter" style="padding-top:14px"></div>
-    <div style="margin-top:10px">
-      <button class="pillbtn" id="btnFeedInApp" type="button" aria-pressed="false">▶ Plays in-app only</button>
-    </div>
-    <div class="grid" id="feedGrid" style="margin-top:14px"></div>
-    <div class="empty hidden" id="feedEmpty">No uploads match that filter.</div>
-  </section>
-
   <!-- DOWNLOADS + SETTINGS -->
   <div class="panels">
     <section class="panel" aria-labelledby="dlH">
@@ -304,7 +304,7 @@
   </section>
 
   <footer>
-    Your version of the Streambert idea — a clean, private front-end for finding movies, TV, and anime. Titles marked ▶ Watch in-app stream public-domain and open-licensed films and episodes from the Internet Archive and play inside this app — 227 titles and counting. Everything else is still under copyright: it can't legally stream inside any free app, so “Where to watch” opens a legal-availability search for it instead. This app doesn't host or pirate streams. Catalog ratings and years are listed for discovery; artwork is original typographic art, not studio posters.
+    Your version of the Streambert idea — a clean, private front-end for finding movies, TV, and anime. Titles marked ▶ Watch in-app stream public-domain and open-licensed films and episodes from the Internet Archive and play inside this app — 227 titles and counting. Everything else is still under copyright: it can't legally stream inside any free app, so “Where to watch” opens its JustWatch page, listing the services carrying it. This app doesn't host or pirate streams. Catalog ratings and years are listed for discovery; artwork is original typographic art, not studio posters.
   </footer>
 </div>
 
@@ -370,30 +370,30 @@
 
 <script>
 var CATALOG = [
-  {id:"dune2", title:"Dune: Part Two", type:"movie", year:2024, rating:8.5, dur:"2h 46m", genres:["Sci-Fi","Adventure"], hue:28, desc:"Paul Atreides unites with Chani and the Fremen, seeking revenge against the conspirators who destroyed his family while facing a choice between love and the fate of the known universe."},
-  {id:"oppenheimer", title:"Oppenheimer", type:"movie", year:2023, rating:8.3, dur:"3h 0m", genres:["Drama","History"], hue:18, desc:"The story of J. Robert Oppenheimer and the creation of the atomic bomb — a sweeping portrait of brilliance, ambition, and consequence."},
-  {id:"spiderverse", title:"Spider-Man: Across the Spider-Verse", type:"movie", year:2023, rating:8.6, dur:"2h 20m", genres:["Animation","Action"], hue:265, desc:"Miles Morales catapults across the multiverse, where he encounters a society of Spider-People charged with protecting its very existence."},
-  {id:"johnwick4", title:"John Wick: Chapter 4", type:"movie", year:2023, rating:7.7, dur:"2h 49m", genres:["Action","Thriller"], hue:210, desc:"John Wick uncovers a path to defeating the High Table — but before he can earn his freedom, he must face a new enemy with powerful alliances across the globe."},
-  {id:"barbie", title:"Barbie", type:"movie", year:2023, rating:7.0, dur:"1h 54m", genres:["Comedy","Adventure"], hue:330, desc:"Barbie suffers a crisis that leads her to question her world — and venture into the real one."},
-  {id:"godzilla", title:"Godzilla Minus One", type:"movie", year:2023, rating:7.7, dur:"2h 4m", genres:["Sci-Fi","Drama"], hue:190, desc:"In postwar Japan, a new terror rises: Godzilla forces the devastated country to face its darkest hour again."},
-  {id:"poorthings", title:"Poor Things", type:"movie", year:2023, rating:7.8, dur:"2h 21m", genres:["Comedy","Sci-Fi"], hue:150, desc:"Brought back to life by an unorthodox scientist, Bella Baxter runs off on a whirlwind adventure of self-discovery across continents."},
-  {id:"thebatman", title:"The Batman", type:"movie", year:2022, rating:7.8, dur:"2h 56m", genres:["Crime","Action"], hue:0, desc:"In his second year of fighting crime, Batman uncovers corruption in Gotham City while pursuing the sadistic killer known as the Riddler."},
-  {id:"breakingbad", title:"Breaking Bad", type:"series", year:2008, rating:9.5, dur:"5 Seasons", genres:["Drama","Crime"], hue:130, desc:"A chemistry teacher diagnosed with terminal cancer turns to manufacturing methamphetamine to secure his family's future — and changes forever."},
-  {id:"therookie", title:"The Rookie", type:"series", year:2018, rating:8.0, dur:"7 Seasons", genres:["Crime","Drama"], hue:215, desc:"Starting over isn't easy — especially for small-town guy John Nolan, who becomes the LAPD's oldest rookie."},
-  {id:"fallout", title:"Fallout", type:"series", year:2024, rating:8.5, dur:"2 Seasons", genres:["Sci-Fi","Drama"], hue:45, desc:"200 years after the apocalypse, the gentle denizens of luxury fallout shelters are forced to return to the irradiated wasteland their ancestors left behind."},
-  {id:"shogun", title:"Shōgun", type:"series", year:2024, rating:8.6, dur:"1 Season", genres:["Drama","History"], hue:350, desc:"When a mysterious English ship washes ashore in 1600s Japan, Lord Toranaga discovers secrets that could save him — or destroy him."},
-  {id:"thebear", title:"The Bear", type:"series", year:2022, rating:8.5, dur:"3 Seasons", genres:["Drama","Comedy"], hue:200, desc:"A young fine-dining chef comes home to Chicago to run his family's sandwich shop — and transform its kitchen and himself."},
-  {id:"severance", title:"Severance", type:"series", year:2022, rating:8.7, dur:"2 Seasons", genres:["Sci-Fi","Thriller"], hue:185, desc:"Employees at Lumon Industries undergo a procedure that surgically divides their memories between their work and personal lives."},
-  {id:"wednesday", title:"Wednesday", type:"series", year:2022, rating:8.5, dur:"2 Seasons", genres:["Comedy","Fantasy"], hue:270, desc:"Wednesday Addams investigates a monstrous mystery at Nevermore Academy while mastering her emerging psychic ability."},
-  {id:"frieren", title:"Frieren: Beyond Journey's End", type:"anime", year:2023, rating:9.4, dur:"1 Season", genres:["Fantasy","Adventure"], hue:160, desc:"Decades after defeating the Demon King, elven mage Frieren embarks on a quiet new journey to understand the humans she outlived."},
-  {id:"jjk", title:"Jujutsu Kaisen", type:"anime", year:2020, rating:8.6, dur:"2 Seasons", genres:["Action","Supernatural"], hue:240, desc:"A boy swallows a cursed object and joins a secret school of sorcerers to hunt down the pieces of a legendary demon."},
-  {id:"aot", title:"Attack on Titan", type:"anime", year:2013, rating:9.1, dur:"4 Seasons", genres:["Action","Drama"], hue:15, desc:"Humanity hides behind enormous walls from giant man-eating Titans — until one breaches the wall and a boy vows revenge."},
-  {id:"onepiece", title:"One Piece", type:"anime", year:1999, rating:8.9, dur:"1100+ Episodes", genres:["Adventure","Action"], hue:35, desc:"Monkey D. Luffy sails with his Straw Hat crew in search of the legendary One Piece treasure to become King of the Pirates."},
-  {id:"demonslayer", title:"Demon Slayer", type:"anime", year:2019, rating:8.7, dur:"4 Seasons", genres:["Action","Fantasy"], hue:300, desc:"After demons slaughter his family, Tanjiro joins the Demon Slayer Corps to avenge them and cure his sister, who has become a demon herself."},
-  {id:"chainsawman", title:"Chainsaw Man", type:"anime", year:2022, rating:8.5, dur:"1 Season", genres:["Action","Horror"], hue:10, desc:"Broke devil hunter Denji merges with his chainsaw devil dog and is recruited to hunt the devils the world fears most."},
-  {id:"spirited", title:"Spirited Away", type:"anime", year:2001, rating:8.6, dur:"2h 5m", genres:["Fantasy","Family"], hue:175, desc:"A sullen ten-year-old wanders into a world ruled by gods, witches, and spirits, where humans are changed into beasts."},
-  {id:"yourname", title:"Your Name", type:"anime", year:2016, rating:8.4, dur:"1h 46m", genres:["Romance","Fantasy"], hue:220, desc:"Two teenagers share a profound, magical connection upon discovering they are swapping bodies — and race to meet before time runs out."},
-  {id:"avatar3", title:"Avatar: Fire and Ash", type:"movie", year:2025, rating:0, dur:"Coming soon", genres:["Sci-Fi","Adventure"], hue:25, desc:"James Cameron's third Avatar chapter takes the Sully family into Pandora's volcanic regions and a fierce new Na'vi clan. Listed from the trending charts in the original clip."},
+  {id:"dune2", title:"Dune: Part Two", type:"movie", year:2024, rating:8.5, dur:"2h 46m", genres:["Sci-Fi","Adventure"], hue:28, desc:"Paul Atreides unites with Chani and the Fremen, seeking revenge against the conspirators who destroyed his family while facing a choice between love and the fate of the known universe.", where:"https://www.justwatch.com/us/movie/dune-part-two-2023"},
+  {id:"oppenheimer", title:"Oppenheimer", type:"movie", year:2023, rating:8.3, dur:"3h 0m", genres:["Drama","History"], hue:18, desc:"The story of J. Robert Oppenheimer and the creation of the atomic bomb — a sweeping portrait of brilliance, ambition, and consequence.", where:"https://www.justwatch.com/us/movie/oppenheimer", ads:"https://athome.fandango.com/content/browse/details/Oppenheimer/2535279", adsService:"Fandango at Home"},
+  {id:"spiderverse", title:"Spider-Man: Across the Spider-Verse", type:"movie", year:2023, rating:8.6, dur:"2h 20m", genres:["Animation","Action"], hue:265, desc:"Miles Morales catapults across the multiverse, where he encounters a society of Spider-People charged with protecting its very existence.", where:"https://www.justwatch.com/us/movie/spider-man-into-the-spider-verse-2"},
+  {id:"johnwick4", title:"John Wick: Chapter 4", type:"movie", year:2023, rating:7.7, dur:"2h 49m", genres:["Action","Thriller"], hue:210, desc:"John Wick uncovers a path to defeating the High Table — but before he can earn his freedom, he must face a new enemy with powerful alliances across the globe.", where:"https://www.justwatch.com/us/movie/john-wick-chapter-4"},
+  {id:"barbie", title:"Barbie", type:"movie", year:2023, rating:7.0, dur:"1h 54m", genres:["Comedy","Adventure"], hue:330, desc:"Barbie suffers a crisis that leads her to question her world — and venture into the real one.", where:"https://www.justwatch.com/us/movie/barbie-2023"},
+  {id:"godzilla", title:"Godzilla Minus One", type:"movie", year:2023, rating:7.7, dur:"2h 4m", genres:["Sci-Fi","Drama"], hue:190, desc:"In postwar Japan, a new terror rises: Godzilla forces the devastated country to face its darkest hour again.", where:"https://www.justwatch.com/us/movie/godzilla-minus-one"},
+  {id:"poorthings", title:"Poor Things", type:"movie", year:2023, rating:7.8, dur:"2h 21m", genres:["Comedy","Sci-Fi"], hue:150, desc:"Brought back to life by an unorthodox scientist, Bella Baxter runs off on a whirlwind adventure of self-discovery across continents.", where:"https://www.justwatch.com/us/movie/poor-things"},
+  {id:"thebatman", title:"The Batman", type:"movie", year:2022, rating:7.8, dur:"2h 56m", genres:["Crime","Action"], hue:0, desc:"In his second year of fighting crime, Batman uncovers corruption in Gotham City while pursuing the sadistic killer known as the Riddler.", where:"https://www.justwatch.com/us/movie/the-batman"},
+  {id:"breakingbad", title:"Breaking Bad", type:"series", year:2008, rating:9.5, dur:"5 Seasons", genres:["Drama","Crime"], hue:130, desc:"A chemistry teacher diagnosed with terminal cancer turns to manufacturing methamphetamine to secure his family's future — and changes forever.", where:"https://www.justwatch.com/us/tv-show/breaking-bad"},
+  {id:"therookie", title:"The Rookie", type:"series", year:2018, rating:8.0, dur:"7 Seasons", genres:["Crime","Drama"], hue:215, desc:"Starting over isn't easy — especially for small-town guy John Nolan, who becomes the LAPD's oldest rookie.", where:"https://www.justwatch.com/us/tv-show/the-rookie"},
+  {id:"fallout", title:"Fallout", type:"series", year:2024, rating:8.5, dur:"2 Seasons", genres:["Sci-Fi","Drama"], hue:45, desc:"200 years after the apocalypse, the gentle denizens of luxury fallout shelters are forced to return to the irradiated wasteland their ancestors left behind.", where:"https://www.justwatch.com/us/tv-show/fallout-2023", ads:"https://www.amazon.com/dp/B0CN4HV16N", adsService:"Prime Video"},
+  {id:"shogun", title:"Shōgun", type:"series", year:2024, rating:8.6, dur:"1 Season", genres:["Drama","History"], hue:350, desc:"When a mysterious English ship washes ashore in 1600s Japan, Lord Toranaga discovers secrets that could save him — or destroy him.", where:"https://www.justwatch.com/us/tv-show/shogun-2024"},
+  {id:"thebear", title:"The Bear", type:"series", year:2022, rating:8.5, dur:"3 Seasons", genres:["Drama","Comedy"], hue:200, desc:"A young fine-dining chef comes home to Chicago to run his family's sandwich shop — and transform its kitchen and himself.", where:"https://www.justwatch.com/us/tv-show/the-bear"},
+  {id:"severance", title:"Severance", type:"series", year:2022, rating:8.7, dur:"2 Seasons", genres:["Sci-Fi","Thriller"], hue:185, desc:"Employees at Lumon Industries undergo a procedure that surgically divides their memories between their work and personal lives.", where:"https://www.justwatch.com/us/tv-show/severance"},
+  {id:"wednesday", title:"Wednesday", type:"series", year:2022, rating:8.5, dur:"2 Seasons", genres:["Comedy","Fantasy"], hue:270, desc:"Wednesday Addams investigates a monstrous mystery at Nevermore Academy while mastering her emerging psychic ability.", where:"https://www.justwatch.com/us/tv-show/wednesday"},
+  {id:"frieren", title:"Frieren: Beyond Journey's End", type:"anime", year:2023, rating:9.4, dur:"1 Season", genres:["Fantasy","Adventure"], hue:160, desc:"Decades after defeating the Demon King, elven mage Frieren embarks on a quiet new journey to understand the humans she outlived.", where:"https://www.justwatch.com/us/tv-show/frieren-beyond-journeys-end"},
+  {id:"jjk", title:"Jujutsu Kaisen", type:"anime", year:2020, rating:8.6, dur:"2 Seasons", genres:["Action","Supernatural"], hue:240, desc:"A boy swallows a cursed object and joins a secret school of sorcerers to hunt down the pieces of a legendary demon.", where:"https://www.justwatch.com/us/tv-show/jujutsu-kaisen"},
+  {id:"aot", title:"Attack on Titan", type:"anime", year:2013, rating:9.1, dur:"4 Seasons", genres:["Action","Drama"], hue:15, desc:"Humanity hides behind enormous walls from giant man-eating Titans — until one breaches the wall and a boy vows revenge.", where:"https://www.justwatch.com/us/tv-show/attack-on-titan"},
+  {id:"onepiece", title:"One Piece", type:"anime", year:1999, rating:8.9, dur:"1100+ Episodes", genres:["Adventure","Action"], hue:35, desc:"Monkey D. Luffy sails with his Straw Hat crew in search of the legendary One Piece treasure to become King of the Pirates.", where:"https://www.justwatch.com/us/tv-show/one-piece"},
+  {id:"demonslayer", title:"Demon Slayer", type:"anime", year:2019, rating:8.7, dur:"4 Seasons", genres:["Action","Fantasy"], hue:300, desc:"After demons slaughter his family, Tanjiro joins the Demon Slayer Corps to avenge them and cure his sister, who has become a demon herself.", where:"https://www.justwatch.com/us/tv-show/demon-slayer-kimetsu-no-yaiba"},
+  {id:"chainsawman", title:"Chainsaw Man", type:"anime", year:2022, rating:8.5, dur:"1 Season", genres:["Action","Horror"], hue:10, desc:"Broke devil hunter Denji merges with his chainsaw devil dog and is recruited to hunt the devils the world fears most.", where:"https://www.justwatch.com/us/tv-show/chainsaw-man"},
+  {id:"spirited", title:"Spirited Away", type:"anime", year:2001, rating:8.6, dur:"2h 5m", genres:["Fantasy","Family"], hue:175, desc:"A sullen ten-year-old wanders into a world ruled by gods, witches, and spirits, where humans are changed into beasts.", where:"https://www.justwatch.com/us/movie/spirited-away"},
+  {id:"yourname", title:"Your Name", type:"anime", year:2016, rating:8.4, dur:"1h 46m", genres:["Romance","Fantasy"], hue:220, desc:"Two teenagers share a profound, magical connection upon discovering they are swapping bodies — and race to meet before time runs out.", where:"https://www.justwatch.com/us/movie/your-name"},
+  {id:"avatar3", title:"Avatar: Fire and Ash", type:"movie", year:2025, rating:0, dur:"Coming soon", genres:["Sci-Fi","Adventure"], hue:25, desc:"James Cameron's third Avatar chapter takes the Sully family into Pandora's volcanic regions and a fierce new Na'vi clan. Listed from the trending charts in the original clip.", where:"https://www.justwatch.com/us/movie/avatar-3"},
   {id:"hisgirlfriday", title:"His Girl Friday", type:"movie", year:1940, rating:7.9, dur:"1h 32m", genres:["Comedy","Romance"], hue:45, desc:"A newspaper editor uses every trick he can think of to stop his star reporter — and ex-wife — from remarrying and quitting the business. Public domain; plays in-app.", stream:{sources:[{label:"HD", src:"https://archive.org/download/HisGirlFriday/MoviePowderPresentsHisGirlFriday.mp4"},{label:"SD · 512kb", src:"https://archive.org/download/HisGirlFriday/MoviePowderPresentsHisGirlFriday_512kb.mp4"}], subs:[]}},
   {id:"charade", title:"Charade", type:"movie", year:1963, rating:7.9, dur:"1h 53m", genres:["Thriller","Romance"], hue:340, desc:"Audrey Hepburn is hunted through Paris by her murdered husband's wartime partners, and Cary Grant may or may not be on her side. Public domain; plays in-app.", stream:{sources:[{label:"720p", src:"https://archive.org/download/charade-1963-cary-grant-audrey-hepburn-walter-matthau-1080p-reup/Charade%20(1963)%20%5B720p%20Blu-Ray%20Rip%5D.mp4"}], subs:[]}},
   {id:"nosferatu", title:"Nosferatu", type:"movie", year:1922, rating:7.9, dur:"1h 34m", genres:["Horror","Fantasy"], hue:240, desc:"Murnau's unauthorized Dracula adaptation — Count Orlok's long shadow still defines vampire horror a century later. Public domain; plays in-app.", stream:{sources:[{label:"HD", src:"https://archive.org/download/nosferatu-1922_202608/Nosferatu%20(1922).mp4"}], subs:[]}},
@@ -657,8 +657,7 @@ var current = null;
 
 function $(id){ return document.getElementById(id); }
 function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
-function where(q){ return "https://www.google.com/search?q=" + encodeURIComponent("where to watch " + q + " legally streaming"); }
-function whereAds(q){ return "https://www.google.com/search?q=" + encodeURIComponent("watch " + q + " free with ads Tubi Pluto TV YouTube"); }
+function jwSearch(q){ return "https://www.justwatch.com/us/search?q=" + encodeURIComponent(q); }
 function posterStyle(item){
   var h = item.hue;
   return "background:linear-gradient(155deg, hsl("+h+",62%,42%) 0%, hsl("+((h+40)%360)+",58%,24%) 58%, hsl("+((h+80)%360)+",45%,13%) 100%);color:#fff";
@@ -750,11 +749,14 @@ function openSheet(id){
   $("sheetDesc").textContent = it.desc;
   $("sheetWatchNow").classList.toggle("hidden", !it.stream);
   var adsBtn = $("sheetAds");
-  adsBtn.classList.toggle("hidden", !!it.stream);
-  if(!it.stream) adsBtn.href = whereAds(it.title);
+  adsBtn.classList.toggle("hidden", !( !it.stream && it.ads ));
+  if(!it.stream && it.ads){ adsBtn.href = it.ads; adsBtn.textContent = "Watch free with ads on " + it.adsService + " ↗"; }
   var sn = $("sheetStreamNote");
-  if(!it.stream){
-    sn.innerHTML = "<strong>Still under copyright — can't play in-app. Heads up: this one has ads.</strong> There's no legal free feed to pull into this app, but it is free on ad-supported services. “Watch free with ads ↗” opens it there, where the ads the stream normally carries still play — so the studio still gets paid and nothing is stolen or stripped. Or tap “Where to watch ↗” for the paid services; it stays in your Watchlist either way.";
+  if(!it.stream && it.ads){
+    sn.innerHTML = "<strong>Still under copyright — can't play in-app. But it is free with ads on "+esc(it.adsService)+".</strong> “Watch free with ads ↗” opens it there, where the ads the stream normally carries still play — so the studio still gets paid and nothing is stolen or stripped. Or tap “Where to watch ↗” for the paid services; it stays in your Watchlist either way.";
+    sn.classList.remove("hidden");
+  } else if(!it.stream){
+    sn.innerHTML = "<strong>Still under copyright — can't play in-app.</strong> There's no free-with-ads option for this one right now. “Where to watch ↗” opens its JustWatch page, listing the services carrying it — so you can watch it where you already subscribe. It stays in your Watchlist either way.";
     sn.classList.remove("hidden");
   } else if(it.stream.note){
     sn.textContent = it.stream.note;
@@ -762,7 +764,7 @@ function openSheet(id){
   } else {
     sn.classList.add("hidden");
   }
-  $("sheetWhere").href = where(it.title);
+  $("sheetWhere").href = it.where || jwSearch(it.title);
   $("sheetWatch").textContent = state.watchlist[it.id] ? "♥ In Watchlist — tap to remove" : "♥ Add to Watchlist";
   $("overlay").classList.add("open");
 }
