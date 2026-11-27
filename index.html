@@ -38,6 +38,10 @@
   .search input::placeholder{color:var(--faint)}
   .pillbtn{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:0 14px;font-weight:700;font-size:13px}
   .pillbtn.on{background:var(--text);color:var(--bg);border-color:var(--text)}
+  .btn-yt{background:#ff0033;border-color:#ff0033;color:#fff;font-weight:800;white-space:nowrap}
+  .btn-yt:hover{background:#e6002e}
+  .yt-status-head{flex-basis:100%;font-size:12px;color:var(--muted)}
+  @media (max-width:520px){ .btn-yt{font-size:12px;padding:0 10px} }
 
   .tabs{display:flex;gap:8px;flex-wrap:wrap;padding:14px 0 2px}
   .tab{border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:0 16px;font-weight:800;font-size:13.5px}
@@ -136,22 +140,23 @@
   .sheet-cta{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
   .sheet-cta a,.sheet-cta button{min-height:44px}
   .x{position:absolute;top:12px;right:12px;z-index:2;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.5);color:#fff;font-size:18px}
-  /* Player */
-  #playerOverlay{align-items:center;padding:14px}
-  .player-box{background:var(--bg2);width:100%;max-width:880px;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+  /* Player — dedicated full-screen (viewport-filling) view */
+  #playerOverlay{align-items:stretch;justify-content:stretch;padding:0;background:#000}
+  .player-box{background:var(--bg2);width:100%;height:100vh;height:100dvh;border:0;border-radius:0;overflow:hidden;display:flex;flex-direction:column}
   .player-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px}
-  .player-head h3{margin:0;font-size:18px;letter-spacing:-.01em}
+  .player-head h3{margin:0;font-size:18px;letter-spacing:-.01em;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .x.static{position:static;flex:none}
-  .embed-stage{aspect-ratio:16/9;background:#000}
+  .embed-stage{flex:1 1 auto;min-height:0;background:#000}
   .embed-stage iframe{width:100%;height:100%;border:0;display:block}
-  .player-stage{background:#000;display:flex;flex-direction:column}
-  .player-stage video{width:100%;aspect-ratio:16/9;background:#000;display:block}
+  .player-stage{background:#000;display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
+  .player-stage video{width:100%;flex:1 1 auto;min-height:0;object-fit:contain;background:#000;display:block}
   .player-stage:fullscreen{background:#000}
   .player-stage:fullscreen video{flex:1 1 auto;min-height:0;aspect-ratio:auto}
   .player-controls{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#170e2e;color:#fff;flex-wrap:wrap}
   .player-controls button{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:8px;min-width:44px;font-size:15px}
   .player-controls .ptime{font-family:"JetBrains Mono",monospace;font-size:12px;white-space:nowrap}
   .player-controls #playerSeek{flex:1;min-width:110px;accent-color:var(--accent);min-height:32px}
+  .player-controls #playerVolume{width:90px;accent-color:var(--accent);min-height:32px}
   .player-controls .pctl{display:flex;align-items:center;gap:6px;font-size:11px;font-family:"JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.08em;color:#cfccc2}
   .player-controls select{background:#1e222c;color:#fff;border:1px solid rgba(255,255,255,.22);border-radius:8px;min-height:36px}
   .player-note{padding:10px 16px 14px;color:var(--muted);font-size:12.5px;margin:0;line-height:1.5}
@@ -170,6 +175,9 @@
       <input id="q" type="search" placeholder="Search movies, shows, anime…" autocomplete="off" />
     </label>
     <button class="pillbtn" id="btnWatchlistTop" type="button">♥ Watchlist <span id="wlCount">0</span></button>
+    <button class="pillbtn btn-yt" id="btnYtSignInTop" type="button">▶ Sign in with YouTube</button>
+    <button class="pillbtn hidden" id="btnYtSignOutTop" type="button">Sign out of YouTube</button>
+    <span id="ytStatusHead" class="yt-status-head hidden" role="status"></span>
   </div>
 </div>
 
@@ -231,8 +239,8 @@
 
   <!-- YOUTUBE / MY CREATORS -->
   <section class="panel" style="margin-top:14px" aria-labelledby="ytH">
-    <h3 id="ytH">▶ Your creators — YouTube · Dailymotion · Vimeo</h3>
-    <p>The latest uploads from creators who post full-length films free and legally — on YouTube, Dailymotion, and Vimeo. Filter by creator, or show only the uploads that play in the built-in player. The rest play right here too, inside each platform's <strong style="color:var(--text)">official embedded player</strong> — badged <strong style="color:var(--text)">“Plays with ads”</strong> before you tap. The player is served exactly as the platform serves it: their ads run, the creator gets paid, and if an ad is skippable on the platform, its own Skip button is right there working — this app never strips ads out and never blocks the skip.</p>
+    <h3 id="ytH">▶ Your creators — YouTube</h3>
+    <p>The latest uploads from creators who post full-length films free and legally — on YouTube. Filter by creator, or show only the uploads that play in the built-in player. The rest play right here too, inside each platform's <strong style="color:var(--text)">official embedded player</strong> — badged <strong style="color:var(--text)">“Plays with ads”</strong> before you tap. The player is served exactly as the platform serves it: their ads run, the creator gets paid, and if an ad is skippable on the platform, its own Skip button is right there working — this app never strips ads out and never blocks the skip.</p>
     <p>Sign in with Google and this feed becomes yours: GrousStream pulls the channels you subscribe to and lines up their most recent uploads, newest first — filter by creator with the chips below. Sign-in runs through Google's own popup (this page never sees your password), asks only for read-only access to your YouTube account, and the token lives in this tab's memory only — close the tab and it's gone. Until you sign in, the starter creator list below stays up.</p>
     <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
       <button class="btn-small accent" id="btnYtSignIn" type="button">Sign in with YouTube</button>
@@ -310,16 +318,21 @@
 <div class="overlay" id="playerOverlay" role="dialog" aria-modal="true" aria-labelledby="playerTitle">
   <div class="player-box">
     <div class="player-head">
+      <button class="btn-small" id="btnPlayerBack" type="button" aria-label="Back to catalog">← Back</button>
       <h3 id="playerTitle"></h3>
       <span class="ads-chip hidden" id="embedBadge">▶ Plays with ads · official player</span>
       <button class="x static" id="btnPlayerClose" type="button" aria-label="Close player">✕</button>
     </div>
     <div class="player-stage" id="playerStage">
-      <video id="playerVideo" playsinline crossorigin="anonymous" preload="metadata"></video>
+      <video id="playerVideo" playsinline preload="metadata"></video>
       <div class="player-controls">
         <button id="btnPlayPause" type="button" aria-label="Play or pause">▶</button>
         <span class="ptime" id="playerTime">0:00 / 0:00</span>
         <input id="playerSeek" type="range" min="0" max="1000" value="0" aria-label="Seek" />
+        <label class="pctl">Volume
+          <input id="playerVolume" type="range" min="0" max="100" value="100" aria-label="Volume" />
+        </label>
+        <button id="btnMute" type="button" aria-label="Mute or unmute">🔊</button>
         <label class="pctl">Quality
           <select id="qualitySel" aria-label="Playback quality"></select>
         </label>
@@ -393,6 +406,34 @@ var CATALOG = [
 ];
 
 var state = { type:"all", genre:"all", q:"", streamOnly:false, watchlist:{}, progress:{}, downloads:{}, cycleOffset:0, cycleDay:0 };
+
+/* Reload persistence — watchlist, Continue Watching progress and the
+   download queue live in localStorage and are restored on load, so a
+   reload never clears them. Rotation never touches them either. */
+var GROUSSTREAM_STATE_KEY = "grousstream.v1";
+function saveState(){
+  try{
+    localStorage.setItem(GROUSSTREAM_STATE_KEY, JSON.stringify({ watchlist: state.watchlist, progress: state.progress, downloads: state.downloads }));
+  }catch(e){}
+}
+function loadState(){
+  var raw = null;
+  try{ raw = localStorage.getItem(GROUSSTREAM_STATE_KEY); }catch(e){ return; }
+  if(!raw) return;
+  var saved = null;
+  try{ saved = JSON.parse(raw); }catch(e){ return; }
+  if(!saved || typeof saved !== "object") return;
+  ["watchlist","progress","downloads"].forEach(function(k){
+    if(!saved[k] || typeof saved[k] !== "object") return;
+    Object.keys(saved[k]).forEach(function(id){
+      if(!CATALOG.some(function(x){ return x.id===id; })) return;
+      var v = saved[k][id];
+      if(k === "watchlist"){ if(v) state.watchlist[id] = true; }
+      else if(typeof v === "number" && isFinite(v)){ state[k][id] = Math.max(0, Math.min(100, v)); }
+    });
+  });
+}
+loadState();
 var displayOrder = [];
 var current = null;
 
@@ -571,6 +612,7 @@ function toggleWatch(id){
   if(state.watchlist[id]){ delete state.watchlist[id]; toast("Removed from Watchlist"); }
   else { state.watchlist[id] = true; toast("Added to Watchlist ♥"); }
   if(current && current.id===id) $("sheetWatch").textContent = state.watchlist[id] ? "♥ In Watchlist — tap to remove" : "♥ Add to Watchlist";
+  saveState();
   render();
 }
 
@@ -580,6 +622,7 @@ $("sheetPlay").addEventListener("click", function(){
   if(!state.progress[current.id]) state.progress[current.id] = 12;
   else state.progress[current.id] = Math.min(96, state.progress[current.id] + 24);
   toast("Watching: " + current.title + " — " + state.progress[current.id] + "% in");
+  saveState();
   render();
 });
 $("sheetDl").addEventListener("click", function(){
@@ -587,9 +630,11 @@ $("sheetDl").addEventListener("click", function(){
   if(state.downloads[current.id] !== undefined){ toast("Already in your download queue"); return; }
   state.downloads[current.id] = 0;
   toast("Queued: " + current.title);
+  saveState();
   render();
   var iv = setInterval(function(){
     state.downloads[current.id] = Math.min(100, (state.downloads[current.id]||0) + 7);
+    saveState();
     renderDownloads();
     if(state.downloads[current.id] >= 100){ clearInterval(iv); toast("Download ready: " + current.title); }
   }, 420);
@@ -675,7 +720,7 @@ function closePlayer(){
   $("playerOverlay").classList.remove("open");
   if(document.fullscreenElement && document.exitFullscreen) document.exitFullscreen();
 }
-/* Official embed player — YouTube / Dailymotion / Vimeo iframes served
+/* Official embed player — YouTube iframes served
    exactly as the platform serves them. Their ads play, their revenue
    flows, and a skippable ad keeps the platform's own Skip control:
    nothing is blocked, stripped, or re-skinned here. */
@@ -695,6 +740,12 @@ function openEmbed(title, src, platform){
 }
 (function wirePlayer(){
   var v = $("playerVideo");
+  v.addEventListener("error", function(){
+    if(!v.error) return;
+    pendingPlay = false; pendingFraction = 0; pendingSeekSec = -1;
+    $("playerNote").textContent = "Couldn't load this video — try again. If it keeps failing, check your connection, then tap Watch now again.";
+    toast("Couldn't load this video — try again");
+  });
   v.addEventListener("loadedmetadata", function(){
     if(pendingFraction){ v.currentTime = pendingFraction * v.duration; pendingFraction = 0; }
     else if(pendingSeekSec >= 0){ v.currentTime = pendingSeekSec; pendingSeekSec = -1; }
@@ -706,14 +757,15 @@ function openEmbed(title, src, platform){
     if(v.duration) $("playerSeek").value = Math.round(v.currentTime / v.duration * 1000);
     if(playerItem && v.duration){
       var pct = Math.min(99, Math.floor(v.currentTime / v.duration * 100));
-      if(state.progress[playerItem.id] !== pct){ state.progress[playerItem.id] = pct; render(); }
+      if(state.progress[playerItem.id] !== pct){ state.progress[playerItem.id] = pct; saveState(); render(); }
     }
   });
   v.addEventListener("play", function(){ $("btnPlayPause").textContent = "❚❚"; });
   v.addEventListener("pause", function(){ $("btnPlayPause").textContent = "▶"; });
   v.addEventListener("ended", function(){ $("btnPlayPause").textContent = "▶"; });
-  v.addEventListener("click", function(){ if(v.paused) v.play(); else v.pause(); });
-  $("btnPlayPause").addEventListener("click", function(){ if(v.paused) v.play(); else v.pause(); });
+  function togglePlay(){ if(v.paused){ var pr = v.play(); if(pr && pr.catch) pr.catch(function(){}); } else v.pause(); }
+  v.addEventListener("click", togglePlay);
+  $("btnPlayPause").addEventListener("click", togglePlay);
   $("playerSeek").addEventListener("input", function(e){
     if(v.duration) v.currentTime = v.duration * (parseInt(e.target.value, 10) / 1000);
   });
@@ -723,10 +775,21 @@ function openEmbed(title, src, platform){
     toast("Quality: " + e.target.options[e.target.selectedIndex].text);
   });
   $("subsSel").addEventListener("change", function(e){ applySubs(parseInt(e.target.value, 10)); });
+  $("playerVolume").addEventListener("input", function(e){
+    v.volume = parseInt(e.target.value, 10) / 100;
+    if(v.volume > 0) v.muted = false;
+    $("btnMute").textContent = (v.muted || v.volume === 0) ? "🔇" : "🔊";
+  });
+  $("btnMute").addEventListener("click", function(){
+    v.muted = !v.muted;
+    if(!v.muted && v.volume === 0){ v.volume = 1; $("playerVolume").value = 100; }
+    $("btnMute").textContent = (v.muted || v.volume === 0) ? "🔇" : "🔊";
+  });
+  $("btnPlayerBack").addEventListener("click", closePlayer);
   $("btnFullscreen").addEventListener("click", function(){
     var st = $("playerStage");
     if(document.fullscreenElement){ if(document.exitFullscreen) document.exitFullscreen(); }
-    else if(st.requestFullscreen){ st.requestFullscreen(); }
+    else if(st.requestFullscreen){ var fsPr = st.requestFullscreen(); if(fsPr && fsPr.catch) fsPr.catch(function(){}); }
   });
   $("btnPlayerClose").addEventListener("click", closePlayer);
   $("playerOverlay").addEventListener("click", function(e){ if(e.target === $("playerOverlay")) closePlayer(); });
@@ -807,18 +870,19 @@ $("btnCopyReadme").addEventListener("click", function(){
 var CREATORS = [
   {name:"Blender Foundation", url:"https://www.youtube.com/channel/UCSMOQeBJ2RAnuFungnQOxLg", blurb:"Open movies, free under Creative Commons"},
   {name:"PizzaFlix", url:"https://www.youtube.com/channel/UCE34fwgW7kWr7tc7YiOWtRw", blurb:"Remastered public-domain classics"},
-  {name:"Dailymotion", url:"https://www.dailymotion.com", blurb:"Public-domain uploads in Dailymotion's official player"}
+  {name:"CiNENET - Full movies in English", url:"https://www.youtube.com/@CiNENET", blurb:"Full-length public-domain films"},
+  {name:"FilmRise Movies", url:"https://www.youtube.com/@FilmRiseMovies", blurb:"Classic films from FilmRise"}
 ];
 var FEED = [
   {title:"Sintel", creator:"Blender Foundation", year:2010, hue:210, catalogId:"sintel", yt:"https://www.youtube.com/watch?v=M4yCwlDxPtY"},
   {title:"Big Buck Bunny", creator:"Blender Foundation", year:2008, hue:95, catalogId:"bigbuckbunny"},
   {title:"Elephants Dream", creator:"Blender Foundation", year:2006, hue:260, catalogId:"elephantsdream"},
-  {title:"Caminandes: Llama Drama", creator:"Blender Foundation", year:2013, hue:35, embed:{platform:"Vimeo", src:"https://player.vimeo.com/video/59356856"}},
+  {title:"Caminandes 3: Llamigos", creator:"Blender Foundation", year:2016, hue:35, yt:"https://www.youtube.com/watch?v=SkVqJ1SGeL0", embed:{platform:"YouTube", src:"https://www.youtube.com/embed/SkVqJ1SGeL0"}},
   {title:"A Bucket of Blood", creator:"PizzaFlix", year:1959, hue:15, catalogId:"bucketofblood", yt:"https://www.youtube.com/watch?v=IQxFePQo6Ko"},
   {title:"Sherlock Holmes: The Woman in Green", creator:"PizzaFlix", year:1945, hue:230, yt:"https://www.youtube.com/watch?v=fypOpzikhDA", embed:{platform:"YouTube", src:"https://www.youtube.com/embed/fypOpzikhDA"}},
   {title:"Sherlock Holmes and the Secret Weapon", creator:"PizzaFlix", year:1943, hue:200, yt:"https://www.youtube.com/watch?v=kYoerEu-_yI", embed:{platform:"YouTube", src:"https://www.youtube.com/embed/kYoerEu-_yI"}},
-  {title:"Night of the Living Dead — Part 1", creator:"Dailymotion", year:1968, hue:100, embed:{platform:"Dailymotion", src:"https://www.dailymotion.com/embed/video/x7pnwjo"}},
-  {title:"Night of the Living Dead — Part 2", creator:"Dailymotion", year:1968, hue:110, embed:{platform:"Dailymotion", src:"https://www.dailymotion.com/embed/video/x7pnymu"}}
+  {title:"Night of the Living Dead", creator:"CiNENET - Full movies in English", year:1968, hue:100, yt:"https://www.youtube.com/watch?v=QXuE-CyYsdQ", embed:{platform:"YouTube", src:"https://www.youtube.com/embed/QXuE-CyYsdQ"}},
+  {title:"Charade", creator:"FilmRise Movies", year:1963, hue:110, yt:"https://www.youtube.com/watch?v=6ROvPFaUl80", embed:{platform:"YouTube", src:"https://www.youtube.com/embed/6ROvPFaUl80"}}
 ];
 var feedState = { creator:"all", inAppOnly:false };
 function feedCardHTML(f){
@@ -924,8 +988,8 @@ function loadYtFeed(){
     yt.subs = all;
     if(!all.length){
       ytStatus("Signed in — but this account has no subscriptions to pull from, so the starter feed stays up.");
-      $("btnYtSignIn").classList.add("hidden");
-      $("btnYtSignOut").classList.remove("hidden");
+      ytSetSignedInUI(true);
+      $("btnYtRefresh").classList.add("hidden");
       return;
     }
     ytStatus("Found " + all.length + " subscriptions — loading their latest uploads…");
@@ -974,9 +1038,7 @@ function loadYtFeed(){
       yt.feed = items.slice(0, 80);
       yt.active = true;
       feedState.creator = "all";
-      $("btnYtSignIn").classList.add("hidden");
-      $("btnYtSignOut").classList.remove("hidden");
-      $("btnYtRefresh").classList.remove("hidden");
+      ytSetSignedInUI(true);
       renderCreatorChips();
       renderFeed();
       ytStatus("Signed in — latest uploads from your " + all.length + " subscriptions, newest first (" + yt.feed.length + " videos). Updated " + new Date().toLocaleTimeString(undefined, {hour:"numeric", minute:"2-digit"}) + ".");
@@ -989,6 +1051,7 @@ function ytEnsureClient(){
   if(yt.client) return true;
   if(!(window.google && google.accounts && google.accounts.oauth2)){
     ytStatus("Google sign-in didn't load — check your connection or ad-blocker, then try again. The starter feed below still works.");
+    ytHeadStatus("YouTube sign-in couldn't load — check connection and reload.");
     return false;
   }
   yt.client = google.accounts.oauth2.initTokenClient({
@@ -1003,24 +1066,45 @@ function ytEnsureClient(){
       ytStatus("Sign-in was blocked or closed before finishing" + (err && err.type ? " (" + err.type + ")" : "") + ". Heads up: Google only allows this sign-in from the app's authorized home — its GitHub Pages address. The starter feed below still works.");
     }
   });
+  clearGisFailureMessage();
   return true;
 }
-$("btnYtSignIn").addEventListener("click", function(){
+/* Shared YouTube sign-in / sign-out — the header button (#btnYtSignInTop)
+   and the creators-section button (#btnYtSignIn) run the exact same GIS
+   flow; both reflect signed-in state together via ytSetSignedInUI. */
+function ytSetSignedInUI(signedIn){
+  $("btnYtSignIn").classList.toggle("hidden", signedIn);
+  $("btnYtSignInTop").classList.toggle("hidden", signedIn);
+  $("btnYtSignOut").classList.toggle("hidden", !signedIn);
+  $("btnYtSignOutTop").classList.toggle("hidden", !signedIn);
+  $("btnYtRefresh").classList.toggle("hidden", !signedIn);
+}
+function ytHeadStatus(msg){
+  var el = $("ytStatusHead");
+  if(!el) return;
+  el.textContent = msg;
+  el.classList.toggle("hidden", !msg);
+}
+function ytRequestSignIn(){
   if(ytEnsureClient()) yt.client.requestAccessToken({ prompt: "" });
-});
-$("btnYtRefresh").addEventListener("click", function(){ if(yt.token) loadYtFeed(); });
-$("btnYtSignOut").addEventListener("click", function(){
+  else ytHeadStatus("YouTube sign-in couldn't load — check connection and reload.");
+}
+function ytSignOut(){
   var t = yt.token;
   yt.token = null; yt.active = false; yt.feed = []; yt.subs = [];
   feedState.creator = "all";
   if(t && window.google && google.accounts && google.accounts.oauth2 && google.accounts.oauth2.revoke) google.accounts.oauth2.revoke(t, function(){});
-  $("btnYtSignIn").classList.remove("hidden");
-  $("btnYtSignOut").classList.add("hidden");
-  $("btnYtRefresh").classList.add("hidden");
+  ytSetSignedInUI(false);
+  ytHeadStatus("");
   renderCreatorChips();
   renderFeed();
   ytStatus("Signed out — showing the starter creator feed.");
-});
+}
+$("btnYtSignIn").addEventListener("click", ytRequestSignIn);
+$("btnYtSignInTop").addEventListener("click", ytRequestSignIn);
+$("btnYtRefresh").addEventListener("click", function(){ if(yt.token) loadYtFeed(); });
+$("btnYtSignOut").addEventListener("click", ytSignOut);
+$("btnYtSignOutTop").addEventListener("click", ytSignOut);
 renderCreatorChips();
 $("btnFeedInApp").addEventListener("click", function(){
   feedState.inAppOnly = !feedState.inAppOnly;
@@ -1029,6 +1113,38 @@ $("btnFeedInApp").addEventListener("click", function(){
   renderFeed();
 });
 renderFeed();
+
+/* If Google Identity Services never loads, say so next to the header
+   button and in the creators section instead of leaving a dead button
+   with no explanation. The starter feed keeps working either way. */
+var GIS_FAIL_HEAD = "YouTube sign-in couldn't load — check connection and reload.";
+var GIS_FAIL_FEED = GIS_FAIL_HEAD + " The starter feed below still works.";
+var GIS_FAIL_FEED_ALT = "Google sign-in didn't load — check your connection or ad-blocker, then try again. The starter feed below still works.";
+function gisLoaded(){ return !!(window.google && google.accounts && google.accounts.oauth2); }
+/* Clear a stale GIS-failure message once GIS has actually loaded (slow
+   connections used to leave the false "couldn't load" text stuck on
+   screen next to a working sign-in button). Only touches the exact
+   failure strings — never a live status like "Loading…". */
+function clearGisFailureMessage(){
+  var h = $("ytStatusHead");
+  if(h && h.textContent === GIS_FAIL_HEAD) ytHeadStatus("");
+  var s = $("ytStatus");
+  if(s && (s.textContent === GIS_FAIL_FEED || s.textContent === GIS_FAIL_FEED_ALT)) ytStatus("Not signed in — showing the starter creator feed.");
+}
+/* Watch for a late GIS load for up to 60s and clear the failure message
+   the moment GIS arrives — no sign-in click required. */
+var gisWatchChecks = 0;
+var gisWatch = setInterval(function(){
+  gisWatchChecks++;
+  if(gisLoaded()){ clearGisFailureMessage(); clearInterval(gisWatch); }
+  else if(gisWatchChecks >= 60){ clearInterval(gisWatch); }
+}, 1000);
+setTimeout(function(){
+  if(!gisLoaded()){
+    ytHeadStatus(GIS_FAIL_HEAD);
+    ytStatus(GIS_FAIL_FEED);
+  }
+}, 3000);
 
 state.cycleDay = dayNumber();
 computeRotation();
