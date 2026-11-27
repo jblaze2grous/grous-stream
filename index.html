@@ -10,13 +10,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0a0b0e; --bg2:#12141a; --card:#171a21; --card2:#1e222c;
-    --line:#262b36; --text:#f4f2ec; --muted:#a7adb9; --faint:#6f7684;
-    --accent:#ff4b1f; --accent2:#ffb020; --good:#2fd67a;
+    --bg:#0c0916; --bg2:#150f24; --card:#1b1332; --card2:#251a45;
+    --line:#372a5e; --text:#f6f2ff; --muted:#b7abd8; --faint:#8579ad;
+    --accent:#a855f7; --accent2:#d8b4fe; --good:#2fd67a;
     --radius:14px;
   }
   @media (prefers-color-scheme: light){
-    :root{ --bg:#f3f1ea; --bg2:#ffffff; --card:#ffffff; --card2:#f6f4ee; --line:#e2ded2; --text:#14161a; --muted:#5b6068; --faint:#8a8f98; }
+    :root{ --bg:#f5f1fc; --bg2:#ffffff; --card:#ffffff; --card2:#efe8fb; --line:#ddcff3; --text:#1d1335; --muted:#5e5280; --faint:#968ab6; --accent:#9333ea; --accent2:#7c3aed; }
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -48,9 +48,9 @@
   /* Hero */
   .hero{margin-top:16px;border-radius:20px;overflow:hidden;position:relative;background:#101318;border:1px solid var(--line);min-height:340px;display:flex;align-items:flex-end}
   .hero-art{position:absolute;inset:0;background:
-    radial-gradient(700px 340px at 85% 10%, rgba(255,176,32,.28), transparent 60%),
-    radial-gradient(600px 400px at 10% 90%, rgba(255,75,31,.35), transparent 60%),
-    linear-gradient(120deg,#141821 0%,#1d1420 55%,#0d1a1c 100%)}
+    radial-gradient(700px 340px at 85% 10%, rgba(216,180,254,.30), transparent 60%),
+    radial-gradient(600px 400px at 10% 90%, rgba(168,85,247,.38), transparent 60%),
+    linear-gradient(120deg,#180f2e 0%,#2a1650 55%,#120826 100%)}
   .hero-art::after{content:"";position:absolute;inset:0;background:linear-gradient(to top, rgba(5,6,8,.92) 8%, rgba(5,6,8,.25) 55%, transparent)}
   .hero-body{position:relative;padding:26px 22px 22px;max-width:620px}
   .kicker{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent2)}
@@ -85,6 +85,11 @@
   .prog{height:5px;background:var(--line);border-radius:99px;margin-top:9px;overflow:hidden}
   .prog i{display:block;height:100%;background:var(--accent);border-radius:99px}
 
+  .feed-card{cursor:default}
+  .feed-card .poster{cursor:default}
+  .feed-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .ads-chip{display:inline-flex;align-items:center;background:var(--card2);border:1px solid var(--accent2);color:var(--accent2);font-family:"JetBrains Mono",monospace;font-size:10.5px;font-weight:700;letter-spacing:.05em;padding:4px 8px;border-radius:6px}
+  .creator-meta{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--faint);letter-spacing:.05em;text-transform:uppercase;margin-top:3px}
   .empty{border:1px dashed var(--line);border-radius:var(--radius);padding:20px;color:var(--muted);font-size:14px;background:var(--card)}
   .hidden{display:none !important}
   .why-note{border:1px solid var(--line);background:var(--card2);border-radius:10px;padding:12px 14px;font-size:13.5px;color:var(--muted);line-height:1.55;margin-top:14px}
@@ -102,7 +107,7 @@
   .switch input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
   .switch i{position:absolute;inset:0;background:var(--line);border-radius:99px;transition:.2s;pointer-events:none}
   .switch i::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s}
-  .switch input:checked + i{background:var(--good)}
+  .switch input:checked + i{background:var(--accent)}
   .switch input:checked + i::after{left:23px}
   select{background:var(--card2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:0 10px;font-weight:700}
   .dl-item{font-size:13.5px;padding:9px 0;border-top:1px solid var(--line)}
@@ -136,11 +141,13 @@
   .player-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px}
   .player-head h3{margin:0;font-size:18px;letter-spacing:-.01em}
   .x.static{position:static;flex:none}
+  .embed-stage{aspect-ratio:16/9;background:#000}
+  .embed-stage iframe{width:100%;height:100%;border:0;display:block}
   .player-stage{background:#000;display:flex;flex-direction:column}
   .player-stage video{width:100%;aspect-ratio:16/9;background:#000;display:block}
   .player-stage:fullscreen{background:#000}
   .player-stage:fullscreen video{flex:1 1 auto;min-height:0;aspect-ratio:auto}
-  .player-controls{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#101318;color:#fff;flex-wrap:wrap}
+  .player-controls{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#170e2e;color:#fff;flex-wrap:wrap}
   .player-controls button{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:8px;min-width:44px;font-size:15px}
   .player-controls .ptime{font-family:"JetBrains Mono",monospace;font-size:12px;white-space:nowrap}
   .player-controls #playerSeek{flex:1;min-width:110px;accent-color:var(--accent);min-height:32px}
@@ -156,7 +163,7 @@
 
 <div class="toolbar">
   <div class="toolbar-in">
-    <div class="brand">G&nbsp;r&nbsp;ø&nbsp;u&nbsp;s<span>Stream</span><small>Movies · TV · Anime — no ads</small></div>
+    <div class="brand">G&nbsp;r&nbsp;ø&nbsp;u&nbsp;s<span>Stream</span><small>Movies · TV · Anime · Your creators</small></div>
     <label class="search" aria-label="Search titles">
       <span aria-hidden="true">⌕</span>
       <input id="q" type="search" placeholder="Search movies, shows, anime…" autocomplete="off" />
@@ -217,7 +224,25 @@
     <h3 id="whyH">Why don't the rest play right here?</h3>
     <p>Because of copyright — not a missing button. A stream can only be built into GrousStream when the work itself is free to share: public domain, or released under an open license. This update pushed that as far as it legally goes — the in-app player jumped from 10 titles to 26, adding Night of the Living Dead, Metropolis, Chaplin, Keaton, classic horror, an animated feature, and full TV episodes.</p>
     <p>The rest — Dune: Part Two, Breaking Bad, Frieren, the other modern hits — are still under copyright, and the studios license them out one service at a time: Netflix, Max, Crunchyroll and the rest pay for the exclusive right to stream them. There is no legal feed to pull into this app, and the sites that offer one anyway are running pirate streams — illegal, and usually wrapped in the popups, fake buttons, and trackers this app exists to avoid. So for those titles GrousStream does the most it legally can: one tap on “Where to watch” opens the legal services carrying it, and it stays in your Watchlist either way.</p>
+    <p><strong style="color:var(--text)">The ad-supported middle ground:</strong> plenty of these titles are free legally on ad-supported services and official YouTube channels. Watching them there means the ads the stream normally carries still play, so the studio or creator still gets paid — nothing is stripped out or stolen. GrousStream links you there with the disclosure up front: those titles are labeled <em>“has ads”</em> before you tap, never after.</p>
     <button class="btn-small accent" id="btnWhyFilter" type="button">▶ Show only titles that play in-app</button>
+  </section>
+
+  <!-- YOUTUBE / MY CREATORS -->
+  <section class="panel" style="margin-top:14px" aria-labelledby="ytH">
+    <h3 id="ytH">▶ Your creators — YouTube · Dailymotion · Vimeo</h3>
+    <p>The latest uploads from creators who post full-length films free and legally — on YouTube, Dailymotion, and Vimeo. Filter by creator, or show only the uploads that play in the built-in player. The rest play right here too, inside each platform's <strong style="color:var(--text)">official embedded player</strong> — badged <strong style="color:var(--text)">“Plays with ads”</strong> before you tap. The player is served exactly as the platform serves it: their ads run, the creator gets paid, and if an ad is skippable on the platform, its own Skip button is right there working — this app never strips ads out and never blocks the skip.</p>
+    <p>Straight up on connecting: GrousStream is one static file with no server, so it can't run Google's sign-in or pull your personal subscription list by itself. “Connect YouTube” opens YouTube so you sign in there, one tap from your own subscriptions feed. The creator feed below is a starter list built into the app.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <a class="btn-small accent" href="https://www.youtube.com" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">Connect YouTube ↗</a>
+      <span style="color:var(--muted);font-size:13px">Sign-in happens on YouTube — this page never sees your password.</span>
+    </div>
+    <div class="genres" id="creatorChips" aria-label="Creator filter" style="padding-top:14px"></div>
+    <div style="margin-top:10px">
+      <button class="pillbtn" id="btnFeedInApp" type="button" aria-pressed="false">▶ Plays in-app only</button>
+    </div>
+    <div class="grid" id="feedGrid" style="margin-top:14px"></div>
+    <div class="empty hidden" id="feedEmpty">No uploads match that filter.</div>
   </section>
 
   <!-- DOWNLOADS + SETTINGS -->
@@ -268,6 +293,7 @@
       <div class="why-note hidden" id="sheetStreamNote"></div>
       <div class="sheet-cta">
         <button class="btn-play hidden" id="sheetWatchNow" type="button">▶ Watch now</button>
+        <a class="btn-small hidden" id="sheetAds" href="#" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none;min-height:44px">Watch free with ads ↗</a>
         <a class="btn-small" id="sheetWhere" href="#" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none;min-height:44px">Where to watch ↗</a>
         <button class="btn-small" id="sheetWatch" type="button">♥ Watchlist</button>
         <button class="btn-small" id="sheetDl" type="button">⬇ Queue download</button>
@@ -282,6 +308,7 @@
   <div class="player-box">
     <div class="player-head">
       <h3 id="playerTitle"></h3>
+      <span class="ads-chip hidden" id="embedBadge">▶ Plays with ads · official player</span>
       <button class="x static" id="btnPlayerClose" type="button" aria-label="Close player">✕</button>
     </div>
     <div class="player-stage" id="playerStage">
@@ -298,6 +325,9 @@
         </label>
         <button id="btnFullscreen" type="button" aria-label="Fullscreen">⛶</button>
       </div>
+    </div>
+    <div class="embed-stage hidden" id="embedStage">
+      <iframe id="embedFrame" title="Official embedded player" allowfullscreen allow="autoplay; fullscreen; encrypted-media; picture-in-picture"></iframe>
     </div>
     <p class="player-note" id="playerNote"></p>
   </div>
@@ -366,6 +396,7 @@ var current = null;
 function $(id){ return document.getElementById(id); }
 function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
 function where(q){ return "https://www.google.com/search?q=" + encodeURIComponent("where to watch " + q + " legally streaming"); }
+function whereAds(q){ return "https://www.google.com/search?q=" + encodeURIComponent("watch " + q + " free with ads Tubi Pluto TV YouTube"); }
 function posterStyle(item){
   var h = item.hue;
   return "background:linear-gradient(155deg, hsl("+h+",62%,42%) 0%, hsl("+((h+40)%360)+",58%,24%) 58%, hsl("+((h+80)%360)+",45%,13%) 100%);color:#fff";
@@ -456,9 +487,12 @@ function openSheet(id){
   $("sheetMeta").innerHTML = '<b>'+typeLabel(it.type)+'</b><b class="star">★ '+(it.rating ? it.rating.toFixed(1) : "—")+'</b><b>'+it.year+'</b><b>'+esc(it.dur)+'</b><b>'+esc(it.genres.join(" · "))+'</b>';
   $("sheetDesc").textContent = it.desc;
   $("sheetWatchNow").classList.toggle("hidden", !it.stream);
+  var adsBtn = $("sheetAds");
+  adsBtn.classList.toggle("hidden", !!it.stream);
+  if(!it.stream) adsBtn.href = whereAds(it.title);
   var sn = $("sheetStreamNote");
   if(!it.stream){
-    sn.innerHTML = "<strong>Still under copyright — can't play in-app.</strong> This title streams only on the services that license it, and there is no legal free feed to pull into this app. Tap “Where to watch ↗” to open it legally; it stays in your Watchlist either way.";
+    sn.innerHTML = "<strong>Still under copyright — can't play in-app. Heads up: this one has ads.</strong> There's no legal free feed to pull into this app, but it is free on ad-supported services. “Watch free with ads ↗” opens it there, where the ads the stream normally carries still play — so the studio still gets paid and nothing is stolen or stripped. Or tap “Where to watch ↗” for the paid services; it stays in your Watchlist either way.";
     sn.classList.remove("hidden");
   } else if(it.stream.note){
     sn.textContent = it.stream.note;
@@ -609,6 +643,10 @@ function openPlayer(id){
   if(!it || !it.stream) return;
   playerItem = it;
   closeSheet();
+  $("embedFrame").removeAttribute("src");
+  $("embedStage").classList.add("hidden");
+  $("playerStage").classList.remove("hidden");
+  $("embedBadge").classList.add("hidden");
   $("playerTitle").textContent = it.title;
   $("qualitySel").innerHTML = it.stream.sources.map(function(s, i){ return '<option value="'+i+'">'+esc(s.label)+'</option>'; }).join("");
   buildSubs(it);
@@ -627,8 +665,30 @@ function closePlayer(){
   try{ v.pause(); }catch(e){}
   v.removeAttribute("src");
   v.load();
+  $("embedFrame").removeAttribute("src");
+  $("embedStage").classList.add("hidden");
+  $("playerStage").classList.remove("hidden");
+  $("embedBadge").classList.add("hidden");
   $("playerOverlay").classList.remove("open");
   if(document.fullscreenElement && document.exitFullscreen) document.exitFullscreen();
+}
+/* Official embed player — YouTube / Dailymotion / Vimeo iframes served
+   exactly as the platform serves them. Their ads play, their revenue
+   flows, and a skippable ad keeps the platform's own Skip control:
+   nothing is blocked, stripped, or re-skinned here. */
+function openEmbed(title, src, platform){
+  closeSheet();
+  var v = $("playerVideo");
+  try{ v.pause(); }catch(e){}
+  v.removeAttribute("src"); v.load();
+  playerItem = null;
+  $("playerTitle").textContent = title;
+  $("playerStage").classList.add("hidden");
+  $("embedStage").classList.remove("hidden");
+  $("embedBadge").classList.remove("hidden");
+  $("embedFrame").src = src;
+  $("playerNote").textContent = "Playing inside the official " + platform + " player, embedded exactly as " + platform + " serves it. Heads up: this one plays with ads — that's how the creator gets paid. If an ad is skippable on " + platform + ", the player's own Skip button works here too; nothing is blocked or stripped.";
+  $("playerOverlay").classList.add("open");
 }
 (function wirePlayer(){
   var v = $("playerVideo");
@@ -736,6 +796,89 @@ $("btnCopyReadme").addEventListener("click", function(){
     navigator.clipboard.writeText(txt).then(function(){ toast("README snippet copied"); }, function(){ toast("Copy blocked — long-press to copy manually"); });
   } else { toast("Clipboard unavailable in this view"); }
 });
+
+/* YouTube creators feed — channels that post full-length films free and
+   legally. Uploads already in the catalog play in the built-in player;
+   the rest open on YouTube, labeled "has ads" before the tap, because
+   those ads are the creator's revenue and are never stripped here. */
+var CREATORS = [
+  {name:"Blender Foundation", url:"https://www.youtube.com/channel/UCSMOQeBJ2RAnuFungnQOxLg", blurb:"Open movies, free under Creative Commons"},
+  {name:"PizzaFlix", url:"https://www.youtube.com/channel/UCE34fwgW7kWr7tc7YiOWtRw", blurb:"Remastered public-domain classics"},
+  {name:"Dailymotion", url:"https://www.dailymotion.com", blurb:"Public-domain uploads in Dailymotion's official player"}
+];
+var FEED = [
+  {title:"Sintel", creator:"Blender Foundation", year:2010, hue:210, catalogId:"sintel", yt:"https://www.youtube.com/watch?v=M4yCwlDxPtY"},
+  {title:"Big Buck Bunny", creator:"Blender Foundation", year:2008, hue:95, catalogId:"bigbuckbunny"},
+  {title:"Elephants Dream", creator:"Blender Foundation", year:2006, hue:260, catalogId:"elephantsdream"},
+  {title:"Caminandes: Llama Drama", creator:"Blender Foundation", year:2013, hue:35, embed:{platform:"Vimeo", src:"https://player.vimeo.com/video/59356856"}},
+  {title:"A Bucket of Blood", creator:"PizzaFlix", year:1959, hue:15, catalogId:"bucketofblood", yt:"https://www.youtube.com/watch?v=IQxFePQo6Ko"},
+  {title:"Sherlock Holmes: The Woman in Green", creator:"PizzaFlix", year:1945, hue:230, yt:"https://www.youtube.com/watch?v=fypOpzikhDA", embed:{platform:"YouTube", src:"https://www.youtube.com/embed/fypOpzikhDA"}},
+  {title:"Sherlock Holmes and the Secret Weapon", creator:"PizzaFlix", year:1943, hue:200, yt:"https://www.youtube.com/watch?v=kYoerEu-_yI", embed:{platform:"YouTube", src:"https://www.youtube.com/embed/kYoerEu-_yI"}},
+  {title:"Night of the Living Dead — Part 1", creator:"Dailymotion", year:1968, hue:100, embed:{platform:"Dailymotion", src:"https://www.dailymotion.com/embed/video/x7pnwjo"}},
+  {title:"Night of the Living Dead — Part 2", creator:"Dailymotion", year:1968, hue:110, embed:{platform:"Dailymotion", src:"https://www.dailymotion.com/embed/video/x7pnymu"}}
+];
+var feedState = { creator:"all", inAppOnly:false };
+function feedCardHTML(f){
+  var inApp = !!f.catalogId;
+  var action;
+  if(inApp){
+    action = '<button class="btn-small accent" type="button" data-feed-play="'+f.catalogId+'">▶ Watch in-app</button>'
+      + (f.yt ? '<a class="btn-small" href="'+f.yt+'" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">On YouTube ↗</a>' : '');
+  } else if(f.embed){
+    action = '<button class="btn-small accent" type="button" data-feed-embed="'+esc(f.embed.src)+'" data-feed-platform="'+esc(f.embed.platform)+'" data-feed-title="'+esc(f.title)+'">▶ Watch here — plays with ads</button>'
+      + (f.yt ? '<a class="btn-small" href="'+f.yt+'" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">On '+esc(f.embed.platform)+' ↗</a>' : '');
+  } else {
+    action = '<a class="btn-small accent" href="'+f.yt+'" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">Watch on YouTube ↗</a>';
+  }
+  return '<div class="card feed-card">'
+    + '<div class="poster" style="'+posterStyle(f)+'">'
+    + '<span class="badge">'+(inApp ? "▶ IN-APP" : f.embed ? "▶ PLAYS WITH ADS" : "YOUTUBE")+'</span>'
+    + '<span class="glyph" aria-hidden="true">'+esc(f.title.charAt(0))+'</span>'
+    + '<span class="pt">'+esc(f.title)+'</span>'
+    + '<span class="pg">'+esc(f.creator)+'</span>'
+    + '</div>'
+    + '<div class="card-info"><div class="t">'+esc(f.title)+'</div>'
+    + '<div class="creator-meta">'+esc(f.creator)+' · '+f.year+(f.embed ? ' · Official '+esc(f.embed.platform)+' player' : '')+'</div>'
+    + (inApp ? '' : '<div style="margin-top:8px"><span class="ads-chip">▶ PLAYS WITH ADS — creator gets paid</span></div>')
+    + '<div class="feed-actions">'+action+'</div>'
+    + '</div></div>';
+}
+function renderFeed(){
+  var list = FEED.filter(function(f){
+    if(feedState.creator!=="all" && f.creator!==feedState.creator) return false;
+    if(feedState.inAppOnly && !f.catalogId) return false;
+    return true;
+  }).slice().sort(function(a,b){ return b.year - a.year; });
+  $("feedGrid").innerHTML = list.map(feedCardHTML).join("");
+  $("feedEmpty").classList.toggle("hidden", list.length>0);
+  document.querySelectorAll("[data-feed-play]").forEach(function(el){
+    el.addEventListener("click", function(){ openPlayer(el.getAttribute("data-feed-play")); });
+  });
+  document.querySelectorAll("[data-feed-embed]").forEach(function(el){
+    el.addEventListener("click", function(){ openEmbed(el.getAttribute("data-feed-title"), el.getAttribute("data-feed-embed"), el.getAttribute("data-feed-platform")); });
+  });
+}
+(function buildCreatorChips(){
+  var names = ["all"].concat(CREATORS.map(function(c){ return c.name; }));
+  $("creatorChips").innerHTML = names.map(function(n){
+    return '<button class="chip'+(n==="all" ? " on" : "")+'" type="button" data-creator="'+esc(n)+'">'+(n==="all" ? "All creators" : esc(n))+'</button>';
+  }).join("") + CREATORS.map(function(c){
+    return '<a class="chip" href="'+c.url+'" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none" title="'+esc(c.blurb)+'">'+esc(c.name)+' channel ↗</a>';
+  }).join("");
+  document.querySelectorAll("[data-creator]").forEach(function(ch){
+    ch.addEventListener("click", function(){
+      document.querySelectorAll("[data-creator]").forEach(function(c){ c.classList.remove("on"); });
+      ch.classList.add("on"); feedState.creator = ch.getAttribute("data-creator"); renderFeed();
+    });
+  });
+})();
+$("btnFeedInApp").addEventListener("click", function(){
+  feedState.inAppOnly = !feedState.inAppOnly;
+  $("btnFeedInApp").classList.toggle("on", feedState.inAppOnly);
+  $("btnFeedInApp").setAttribute("aria-pressed", feedState.inAppOnly ? "true" : "false");
+  renderFeed();
+});
+renderFeed();
 
 state.cycleDay = dayNumber();
 computeRotation();
