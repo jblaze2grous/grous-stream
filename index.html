@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark light" />
+<link rel="icon" href="data:," />
+<title>Streaming App</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0b0e; --bg2:#12141a; --card:#171a21; --card2:#1e222c;
+    --line:#262b36; --text:#f4f2ec; --muted:#a7adb9; --faint:#6f7684;
+    --accent:#ff4b1f; --accent2:#ffb020; --good:#2fd67a;
+    --radius:14px;
+  }
+  @media (prefers-color-scheme: light){
+    :root{ --bg:#f3f1ea; --bg2:#ffffff; --card:#ffffff; --card2:#f6f4ee; --line:#e2ded2; --text:#14161a; --muted:#5b6068; --faint:#8a8f98; }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:Manrope,system-ui,-apple-system,Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}
+  button,[role="button"],select,input{min-height:40px}
+  button{font-family:inherit;cursor:pointer}
+  a{color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 16px 56px}
+
+  /* Toolbar */
+  .toolbar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%, transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .toolbar-in{max-width:1180px;margin:0 auto;padding:12px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .brand{font-weight:800;letter-spacing:.02em;font-size:18px;white-space:nowrap}
+  .brand span{color:var(--accent)}
+  .brand small{display:block;font-family:"JetBrains Mono",monospace;font-weight:500;font-size:10px;letter-spacing:.14em;color:var(--faint);text-transform:uppercase}
+  .search{flex:1;min-width:180px;display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:0 14px}
+  .search input{flex:1;background:none;border:0;outline:0;color:var(--text);font-size:15px;min-width:0}
+  .search input::placeholder{color:var(--faint)}
+  .pillbtn{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:0 14px;font-weight:700;font-size:13px}
+  .pillbtn.on{background:var(--text);color:var(--bg);border-color:var(--text)}
+
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;padding:14px 0 2px}
+  .tab{border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:0 16px;font-weight:800;font-size:13.5px}
+  .tab.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .genres{display:flex;gap:6px;flex-wrap:wrap;padding:10px 0 0}
+  .chip{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:0 12px;font-size:12.5px;font-weight:700;min-height:32px}
+  .chip.on{color:var(--accent2);border-color:var(--accent2)}
+
+  /* Hero */
+  .hero{margin-top:16px;border-radius:20px;overflow:hidden;position:relative;background:#101318;border:1px solid var(--line);min-height:340px;display:flex;align-items:flex-end}
+  .hero-art{position:absolute;inset:0;background:
+    radial-gradient(700px 340px at 85% 10%, rgba(255,176,32,.28), transparent 60%),
+    radial-gradient(600px 400px at 10% 90%, rgba(255,75,31,.35), transparent 60%),
+    linear-gradient(120deg,#141821 0%,#1d1420 55%,#0d1a1c 100%)}
+  .hero-art::after{content:"";position:absolute;inset:0;background:linear-gradient(to top, rgba(5,6,8,.92) 8%, rgba(5,6,8,.25) 55%, transparent)}
+  .hero-body{position:relative;padding:26px 22px 22px;max-width:620px}
+  .kicker{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent2)}
+  .hero h1{margin:8px 0 8px;font-size:clamp(30px,6vw,52px);line-height:.98;letter-spacing:-.02em;font-weight:800}
+  .hero p{margin:0;color:#d8d5cc;font-size:15.5px;line-height:1.55;max-width:52ch}
+  @media (prefers-color-scheme: light){ .hero p{color:#e9e6dd} .hero h1{color:#fff} .hero .kicker{color:var(--accent2)} }
+  .meta{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0;font-family:"JetBrains Mono",monospace;font-size:12px;color:#cfccc2}
+  .meta b{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);padding:5px 8px;border-radius:6px;color:#fff;font-weight:700}
+  .meta b.star{color:var(--accent2)}
+  .hero-cta{display:flex;gap:10px;flex-wrap:wrap}
+  .btn-play{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:0 20px;font-weight:800;font-size:15px;display:inline-flex;align-items:center;gap:8px;text-decoration:none;min-height:46px}
+  .btn-ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:0 16px;font-weight:800;font-size:14px;min-height:46px}
+
+  /* Sections */
+  h2.sec{font-size:19px;margin:30px 0 4px;letter-spacing:-.01em;display:flex;align-items:baseline;gap:10px}
+  h2.sec small{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--faint);font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+  .sub{color:var(--muted);font-size:13.5px;margin:0 0 14px}
+  .cyclebar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px;font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--muted)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:14px}
+  @media (max-width:520px){ .grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px} }
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;text-align:left;padding:0;width:100%;color:var(--text)}
+  .poster{aspect-ratio:2/3;position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:12px;overflow:hidden}
+  .poster .glyph{position:absolute;top:10px;right:12px;font-size:44px;font-weight:800;opacity:.16;line-height:1}
+  .poster .pt{font-weight:800;font-size:19px;line-height:1.05;letter-spacing:-.01em;position:relative;text-wrap:balance}
+  .poster .pg{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;opacity:.85;margin-top:6px;position:relative}
+  .poster .badge{position:absolute;top:10px;left:10px;background:rgba(0,0,0,.55);color:#fff;font-family:"JetBrains Mono",monospace;font-size:10px;font-weight:700;padding:4px 7px;border-radius:6px;letter-spacing:.06em}
+  .card-info{padding:10px 12px 12px}
+  .card-info .t{font-weight:800;font-size:14px;line-height:1.25}
+  .card-info .m{font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--muted);margin-top:4px;display:flex;gap:8px;flex-wrap:wrap}
+  .card-info .m .star{color:var(--accent2)}
+  .prog{height:5px;background:var(--line);border-radius:99px;margin-top:9px;overflow:hidden}
+  .prog i{display:block;height:100%;background:var(--accent);border-radius:99px}
+
+  .empty{border:1px dashed var(--line);border-radius:var(--radius);padding:20px;color:var(--muted);font-size:14px;background:var(--card)}
+  .hidden{display:none !important}
+
+  /* Panels */
+  .panels{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  @media (max-width:760px){ .panels{grid-template-columns:1fr} }
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+  .panel h3{margin:0 0 4px;font-size:15.5px}
+  .panel p{margin:0 0 12px;color:var(--muted);font-size:13.5px;line-height:1.5}
+  .rowline{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+  .rowline:first-of-type{border-top:0}
+  .switch{position:relative;width:48px;height:28px;flex:none}
+  .switch input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+  .switch i{position:absolute;inset:0;background:var(--line);border-radius:99px;transition:.2s;pointer-events:none}
+  .switch i::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s}
+  .switch input:checked + i{background:var(--good)}
+  .switch input:checked + i::after{left:23px}
+  select{background:var(--card2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:0 10px;font-weight:700}
+  .dl-item{font-size:13.5px;padding:9px 0;border-top:1px solid var(--line)}
+  .dl-item:first-of-type{border-top:0}
+  .dl-item .prog{margin-top:6px}
+  .btn-small{background:var(--card2);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:0 12px;font-weight:800;font-size:13px;min-height:36px}
+  .btn-small.accent{background:var(--accent);border-color:var(--accent);color:#fff}
+  code{font-family:"JetBrains Mono",monospace;font-size:12.5px;background:var(--card2);border:1px solid var(--line);border-radius:6px;padding:2px 6px}
+
+  footer{margin-top:36px;border-top:1px solid var(--line);padding-top:18px;color:var(--faint);font-size:13px;line-height:1.6}
+
+  /* Modal / player */
+  .overlay{position:fixed;inset:0;background:rgba(4,5,7,.72);backdrop-filter:blur(6px);z-index:50;display:none;align-items:flex-end;justify-content:center;padding:0}
+  .overlay.open{display:flex}
+  @media (min-width:700px){ .overlay{align-items:center;padding:20px} }
+  .sheet{background:var(--bg2);width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;border:1px solid var(--line)}
+  @media (min-width:700px){ .sheet{border-radius:20px} }
+  .sheet-art{height:190px;position:relative;display:flex;align-items:flex-end;padding:18px}
+  .sheet-art::after{content:"";position:absolute;inset:0;background:linear-gradient(to top, rgba(5,6,8,.88), transparent 65%)}
+  .sheet-art h3{position:relative;z-index:1;margin:0;color:#fff;font-size:28px;line-height:1.05;letter-spacing:-.01em}
+  .sheet-body{padding:18px}
+  .sheet-body .meta{color:var(--muted)}
+  .sheet-body .meta b{background:var(--card2);border-color:var(--line);color:var(--text)}
+  .sheet-body p{color:var(--muted);line-height:1.6;font-size:14.5px}
+  .sheet-cta{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .sheet-cta a,.sheet-cta button{min-height:44px}
+  .x{position:absolute;top:12px;right:12px;z-index:2;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.5);color:#fff;font-size:18px}
+  /* Player */
+  #playerOverlay{align-items:center;padding:14px}
+  .player-box{background:var(--bg2);width:100%;max-width:880px;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+  .player-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px}
+  .player-head h3{margin:0;font-size:18px;letter-spacing:-.01em}
+  .x.static{position:static;flex:none}
+  .player-stage{background:#000;display:flex;flex-direction:column}
+  .player-stage video{width:100%;aspect-ratio:16/9;background:#000;display:block}
+  .player-stage:fullscreen{background:#000}
+  .player-stage:fullscreen video{flex:1 1 auto;min-height:0;aspect-ratio:auto}
+  .player-controls{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#101318;color:#fff;flex-wrap:wrap}
+  .player-controls button{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:8px;min-width:44px;font-size:15px}
+  .player-controls .ptime{font-family:"JetBrains Mono",monospace;font-size:12px;white-space:nowrap}
+  .player-controls #playerSeek{flex:1;min-width:110px;accent-color:var(--accent);min-height:32px}
+  .player-controls .pctl{display:flex;align-items:center;gap:6px;font-size:11px;font-family:"JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.08em;color:#cfccc2}
+  .player-controls select{background:#1e222c;color:#fff;border:1px solid rgba(255,255,255,.22);border-radius:8px;min-height:36px}
+  .player-note{padding:10px 16px 14px;color:var(--muted);font-size:12.5px;margin:0;line-height:1.5}
+  .toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(20px);background:var(--text);color:var(--bg);font-weight:800;font-size:13.5px;padding:11px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:92vw;text-align:center}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  @media (prefers-reduced-motion: reduce){ *{transition:none !important;scroll-behavior:auto !important} }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="toolbar-in">
+    <div class="brand">G&nbsp;r&nbsp;ø&nbsp;u&nbsp;s<span>Stream</span><small>Movies · TV · Anime — no ads</small></div>
+    <label class="search" aria-label="Search titles">
+      <span aria-hidden="true">⌕</span>
+      <input id="q" type="search" placeholder="Search movies, shows, anime…" autocomplete="off" />
+    </label>
+    <button class="pillbtn" id="btnWatchlistTop" type="button">♥ Watchlist <span id="wlCount">0</span></button>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-art"></div>
+    <div class="hero-body">
+      <div class="kicker">★ Daily featured pick · 12am–3am slot</div>
+      <h1 id="heroTitle">Dune: Part Two</h1>
+      <div class="meta" id="heroMeta"></div>
+      <p id="heroDesc">Paul Atreides unites with the Fremen and wages war against House Harkonnen — the big-screen sci-fi epic, ready when you are. Watch the trailer, check where it's streaming legally, and keep it in your list.</p>
+      <div class="hero-cta">
+        <button class="btn-play hidden" id="heroWatch" type="button">▶&nbsp; Watch now</button>
+        <button class="btn-ghost" id="heroAdd" type="button">+ Add to Watchlist</button>
+        <button class="btn-ghost" id="heroDetails" type="button">Details</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FILTERS -->
+  <nav class="tabs" aria-label="Type filter">
+    <button class="tab on" data-type="all" type="button">All</button>
+    <button class="tab" data-type="movie" type="button">Movies</button>
+    <button class="tab" data-type="series" type="button">TV Shows</button>
+    <button class="tab" data-type="anime" type="button">Anime</button>
+    <button class="tab" data-type="watchlist" type="button">My Watchlist</button>
+  </nav>
+  <div class="genres" id="genreChips" aria-label="Genre filter"></div>
+
+  <!-- CONTINUE WATCHING -->
+  <section id="continueSection" class="hidden">
+    <h2 class="sec">Continue watching <small>Pick up where you left off</small></h2>
+    <div class="grid" id="continueGrid"></div>
+  </section>
+
+  <!-- CATALOG -->
+  <section>
+    <h2 class="sec" id="catalogTitle">Trending now <small id="catalogCount"></small></h2>
+    <p class="sub">Tap any title for details and where to watch it legally. Titles marked ▶ Watch in-app are public-domain or open-licensed and play right here in the built-in player. No popups, no fake download buttons, no trackers — the whole point of this build.</p>
+    <div class="cyclebar">
+      <span id="cycleInfo">⟳ Picks refresh daily</span>
+      <button class="btn-small" id="btnRefresh" type="button">↻ Update picks now</button>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="empty hidden" id="noResults">Nothing matches that search. Try a different title or clear the genre filter.</div>
+  </section>
+
+  <!-- DOWNLOADS + SETTINGS -->
+  <div class="panels">
+    <section class="panel" aria-labelledby="dlH">
+      <h3 id="dlH">⬇ Downloads</h3>
+      <p>Queue titles here to track what you want to grab from your own library or a service you subscribe to. Progress runs in this tab only.</p>
+      <div id="dlList"><div class="empty" style="border:0;padding:6px 0;background:none">Queue is empty — open any title and tap “Queue download”.</div></div>
+    </section>
+
+    <section class="panel" aria-labelledby="setH">
+      <h3 id="setH">🛡 Privacy &amp; playback</h3>
+      <p>The Streambert-style promise, built in: this page ships with zero ad or tracker scripts of its own.</p>
+      <div class="rowline"><span>Block ads &amp; trackers</span><label class="switch"><input type="checkbox" id="swAds" checked><i></i></label></div>
+      <div class="rowline"><span>Subtitles by default</span><label class="switch"><input type="checkbox" id="swSubs" checked><i></i></label></div>
+      <div class="rowline"><span>Autoplay next episode</span><label class="switch"><input type="checkbox" id="swAuto"><i></i></label></div>
+      <div class="rowline"><span>Stream quality</span>
+        <select id="quality" aria-label="Stream quality"><option>Auto · up to 4K</option><option>1080p</option><option>720p</option><option>Data saver</option></select>
+      </div>
+    </section>
+  </div>
+
+  <!-- GIT -->
+  <section class="panel" style="margin-top:14px" aria-labelledby="gitH">
+    <h3 id="gitH">Use it on GitHub too</h3>
+    <p>This whole app is one self-contained file — <code>index.html</code> — with no build step and no backend. Drop it in any repo, turn on GitHub Pages (Settings → Pages → deploy from branch), and it runs as-is. It works here in Spaces and on Git the exact same way.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn-small accent" id="btnDownload" type="button">⬇ Download this app (.html)</button>
+      <button class="btn-small" id="btnCopyReadme" type="button">Copy README snippet</button>
+    </div>
+  </section>
+
+  <footer>
+    Your version of the Streambert idea — a clean, private front-end for finding movies, TV, and anime. Titles marked ▶ Watch in-app stream public-domain and open-licensed films from the Internet Archive and play inside this app; “Where to watch” opens a legal-availability search for everything else. This app doesn't host or pirate streams. Catalog ratings and years are listed for discovery; artwork is original typographic art, not studio posters.
+  </footer>
+</div>
+
+<!-- DETAIL SHEET -->
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet">
+    <div class="sheet-art" id="sheetArt">
+      <button class="x" id="btnClose" type="button" aria-label="Close">✕</button>
+      <h3 id="sheetTitle"></h3>
+    </div>
+    <div class="sheet-body">
+      <div class="meta" id="sheetMeta"></div>
+      <p id="sheetDesc"></p>
+      <div class="sheet-cta">
+        <button class="btn-play hidden" id="sheetWatchNow" type="button">▶ Watch now</button>
+        <a class="btn-small" id="sheetWhere" href="#" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none;min-height:44px">Where to watch ↗</a>
+        <button class="btn-small" id="sheetWatch" type="button">♥ Watchlist</button>
+        <button class="btn-small" id="sheetDl" type="button">⬇ Queue download</button>
+        <button class="btn-small" id="sheetPlay" type="button">Mark as watching</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- IN-APP PLAYER -->
+<div class="overlay" id="playerOverlay" role="dialog" aria-modal="true" aria-labelledby="playerTitle">
+  <div class="player-box">
+    <div class="player-head">
+      <h3 id="playerTitle"></h3>
+      <button class="x static" id="btnPlayerClose" type="button" aria-label="Close player">✕</button>
+    </div>
+    <div class="player-stage" id="playerStage">
+      <video id="playerVideo" playsinline crossorigin="anonymous" preload="metadata"></video>
+      <div class="player-controls">
+        <button id="btnPlayPause" type="button" aria-label="Play or pause">▶</button>
+        <span class="ptime" id="playerTime">0:00 / 0:00</span>
+        <input id="playerSeek" type="range" min="0" max="1000" value="0" aria-label="Seek" />
+        <label class="pctl">Quality
+          <select id="qualitySel" aria-label="Playback quality"></select>
+        </label>
+        <label class="pctl">Subtitles
+          <select id="subsSel" aria-label="Subtitles"></select>
+        </label>
+        <button id="btnFullscreen" type="button" aria-label="Fullscreen">⛶</button>
+      </div>
+    </div>
+    <p class="player-note" id="playerNote"></p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+var CATALOG = [
+  {id:"dune2", title:"Dune: Part Two", type:"movie", year:2024, rating:8.5, dur:"2h 46m", genres:["Sci-Fi","Adventure"], hue:28, desc:"Paul Atreides unites with Chani and the Fremen, seeking revenge against the conspirators who destroyed his family while facing a choice between love and the fate of the known universe."},
+  {id:"oppenheimer", title:"Oppenheimer", type:"movie", year:2023, rating:8.3, dur:"3h 0m", genres:["Drama","History"], hue:18, desc:"The story of J. Robert Oppenheimer and the creation of the atomic bomb — a sweeping portrait of brilliance, ambition, and consequence."},
+  {id:"spiderverse", title:"Spider-Man: Across the Spider-Verse", type:"movie", year:2023, rating:8.6, dur:"2h 20m", genres:["Animation","Action"], hue:265, desc:"Miles Morales catapults across the multiverse, where he encounters a society of Spider-People charged with protecting its very existence."},
+  {id:"johnwick4", title:"John Wick: Chapter 4", type:"movie", year:2023, rating:7.7, dur:"2h 49m", genres:["Action","Thriller"], hue:210, desc:"John Wick uncovers a path to defeating the High Table — but before he can earn his freedom, he must face a new enemy with powerful alliances across the globe."},
+  {id:"barbie", title:"Barbie", type:"movie", year:2023, rating:7.0, dur:"1h 54m", genres:["Comedy","Adventure"], hue:330, desc:"Barbie suffers a crisis that leads her to question her world — and venture into the real one."},
+  {id:"godzilla", title:"Godzilla Minus One", type:"movie", year:2023, rating:7.7, dur:"2h 4m", genres:["Sci-Fi","Drama"], hue:190, desc:"In postwar Japan, a new terror rises: Godzilla forces the devastated country to face its darkest hour again."},
+  {id:"poorthings", title:"Poor Things", type:"movie", year:2023, rating:7.8, dur:"2h 21m", genres:["Comedy","Sci-Fi"], hue:150, desc:"Brought back to life by an unorthodox scientist, Bella Baxter runs off on a whirlwind adventure of self-discovery across continents."},
+  {id:"thebatman", title:"The Batman", type:"movie", year:2022, rating:7.8, dur:"2h 56m", genres:["Crime","Action"], hue:0, desc:"In his second year of fighting crime, Batman uncovers corruption in Gotham City while pursuing the sadistic killer known as the Riddler."},
+  {id:"breakingbad", title:"Breaking Bad", type:"series", year:2008, rating:9.5, dur:"5 Seasons", genres:["Drama","Crime"], hue:130, desc:"A chemistry teacher diagnosed with terminal cancer turns to manufacturing methamphetamine to secure his family's future — and changes forever."},
+  {id:"therookie", title:"The Rookie", type:"series", year:2018, rating:8.0, dur:"7 Seasons", genres:["Crime","Drama"], hue:215, desc:"Starting over isn't easy — especially for small-town guy John Nolan, who becomes the LAPD's oldest rookie."},
+  {id:"fallout", title:"Fallout", type:"series", year:2024, rating:8.5, dur:"2 Seasons", genres:["Sci-Fi","Drama"], hue:45, desc:"200 years after the apocalypse, the gentle denizens of luxury fallout shelters are forced to return to the irradiated wasteland their ancestors left behind."},
+  {id:"shogun", title:"Shōgun", type:"series", year:2024, rating:8.6, dur:"1 Season", genres:["Drama","History"], hue:350, desc:"When a mysterious English ship washes ashore in 1600s Japan, Lord Toranaga discovers secrets that could save him — or destroy him."},
+  {id:"thebear", title:"The Bear", type:"series", year:2022, rating:8.5, dur:"3 Seasons", genres:["Drama","Comedy"], hue:200, desc:"A young fine-dining chef comes home to Chicago to run his family's sandwich shop — and transform its kitchen and himself."},
+  {id:"severance", title:"Severance", type:"series", year:2022, rating:8.7, dur:"2 Seasons", genres:["Sci-Fi","Thriller"], hue:185, desc:"Employees at Lumon Industries undergo a procedure that surgically divides their memories between their work and personal lives."},
+  {id:"wednesday", title:"Wednesday", type:"series", year:2022, rating:8.5, dur:"2 Seasons", genres:["Comedy","Fantasy"], hue:270, desc:"Wednesday Addams investigates a monstrous mystery at Nevermore Academy while mastering her emerging psychic ability."},
+  {id:"frieren", title:"Frieren: Beyond Journey's End", type:"anime", year:2023, rating:9.4, dur:"1 Season", genres:["Fantasy","Adventure"], hue:160, desc:"Decades after defeating the Demon King, elven mage Frieren embarks on a quiet new journey to understand the humans she outlived."},
+  {id:"jjk", title:"Jujutsu Kaisen", type:"anime", year:2020, rating:8.6, dur:"2 Seasons", genres:["Action","Supernatural"], hue:240, desc:"A boy swallows a cursed object and joins a secret school of sorcerers to hunt down the pieces of a legendary demon."},
+  {id:"aot", title:"Attack on Titan", type:"anime", year:2013, rating:9.1, dur:"4 Seasons", genres:["Action","Drama"], hue:15, desc:"Humanity hides behind enormous walls from giant man-eating Titans — until one breaches the wall and a boy vows revenge."},
+  {id:"onepiece", title:"One Piece", type:"anime", year:1999, rating:8.9, dur:"1100+ Episodes", genres:["Adventure","Action"], hue:35, desc:"Monkey D. Luffy sails with his Straw Hat crew in search of the legendary One Piece treasure to become King of the Pirates."},
+  {id:"demonslayer", title:"Demon Slayer", type:"anime", year:2019, rating:8.7, dur:"4 Seasons", genres:["Action","Fantasy"], hue:300, desc:"After demons slaughter his family, Tanjiro joins the Demon Slayer Corps to avenge them and cure his sister, who has become a demon herself."},
+  {id:"chainsawman", title:"Chainsaw Man", type:"anime", year:2022, rating:8.5, dur:"1 Season", genres:["Action","Horror"], hue:10, desc:"Broke devil hunter Denji merges with his chainsaw devil dog and is recruited to hunt the devils the world fears most."},
+  {id:"spirited", title:"Spirited Away", type:"anime", year:2001, rating:8.6, dur:"2h 5m", genres:["Fantasy","Family"], hue:175, desc:"A sullen ten-year-old wanders into a world ruled by gods, witches, and spirits, where humans are changed into beasts."},
+  {id:"yourname", title:"Your Name", type:"anime", year:2016, rating:8.4, dur:"1h 46m", genres:["Romance","Fantasy"], hue:220, desc:"Two teenagers share a profound, magical connection upon discovering they are swapping bodies — and race to meet before time runs out."},
+  {id:"avatar3", title:"Avatar: Fire and Ash", type:"movie", year:2025, rating:0, dur:"Coming soon", genres:["Sci-Fi","Adventure"], hue:25, desc:"James Cameron's third Avatar chapter takes the Sully family into Pandora's volcanic regions and a fierce new Na'vi clan. Listed from the trending charts in the original clip."},
+  {id:"hisgirlfriday", title:"His Girl Friday", type:"movie", year:1940, rating:7.9, dur:"1h 32m", genres:["Comedy","Romance"], hue:45, desc:"A newspaper editor uses every trick he can think of to stop his star reporter — and ex-wife — from remarrying and quitting the business. Public domain; plays in-app.", stream:{sources:[{label:"HD", src:"https://archive.org/download/HisGirlFriday/MoviePowderPresentsHisGirlFriday.mp4"},{label:"SD · 512kb", src:"https://archive.org/download/HisGirlFriday/MoviePowderPresentsHisGirlFriday_512kb.mp4"}], subs:[]}},
+  {id:"charade", title:"Charade", type:"movie", year:1963, rating:7.9, dur:"1h 53m", genres:["Thriller","Romance"], hue:340, desc:"Audrey Hepburn is hunted through Paris by her murdered husband's wartime partners, and Cary Grant may or may not be on her side. Public domain; plays in-app.", stream:{sources:[{label:"720p", src:"https://archive.org/download/charade-1963-cary-grant-audrey-hepburn-walter-matthau-1080p-reup/Charade%20(1963)%20%5B720p%20Blu-Ray%20Rip%5D.mp4"}], subs:[]}},
+  {id:"nosferatu", title:"Nosferatu", type:"movie", year:1922, rating:7.9, dur:"1h 34m", genres:["Horror","Fantasy"], hue:240, desc:"Murnau's unauthorized Dracula adaptation — Count Orlok's long shadow still defines vampire horror a century later. Public domain; plays in-app.", stream:{sources:[{label:"HD", src:"https://archive.org/download/nosferatu-1922_202608/Nosferatu%20(1922).mp4"}], subs:[]}},
+  {id:"thegeneral", title:"The General", type:"movie", year:1926, rating:8.1, dur:"1h 7m", genres:["Comedy","Action"], hue:30, desc:"Buster Keaton's engineer chases his stolen locomotive — and the spies aboard it — in silent comedy's greatest chase film. Public domain; plays in-app.", stream:{sources:[{label:"HD", src:"https://archive.org/download/the-general-1926_202601/The%20General%20(1926).mp4"},{label:"SD · 512kb", src:"https://archive.org/download/TheGeneral/The_General_512kb.mp4"}], subs:[]}},
+  {id:"hauntedhill", title:"House on Haunted Hill", type:"movie", year:1959, rating:6.8, dur:"1h 15m", genres:["Horror","Mystery"], hue:280, desc:"Vincent Price offers five strangers $10,000 each to survive one night in a haunted house — then the doors lock. Public domain; plays in-app.", stream:{sources:[{label:"HD", src:"https://archive.org/download/Popcornarchive-houseOnHauntedHill1959/Popcornarchive-houseOnHauntedHill1959.mp4"}], subs:[]}},
+  {id:"plan9", title:"Plan 9 from Outer Space", type:"movie", year:1959, rating:4.0, dur:"1h 19m", genres:["Sci-Fi","Horror"], hue:120, desc:"Ed Wood's gloriously earnest tale of aliens raising the dead to stop humanity's doomsday weapon — the cult 'best worst movie ever made.' Public domain; plays in-app.", stream:{sources:[{label:"HD", src:"https://archive.org/download/turner_video_47558/47558.mp4"},{label:"SD", src:"https://archive.org/download/turner_video_47558/47558.m4v"}], subs:[]}},
+  {id:"triptothemoon", title:"A Trip to the Moon", type:"movie", year:1902, rating:8.2, dur:"13m", genres:["Sci-Fi","Fantasy"], hue:200, desc:"Georges Méliès' 1902 landmark: astronomers fire themselves to the Moon in a cannon shell and meet its inhabitants. The first sci-fi film. Public domain; plays in-app.", stream:{sources:[{label:"HD", src:"https://archive.org/download/a-trip-to-the-moon-1902-2025-12-24-13-05-0/A%20Trip%20to%20the%20Moon%201902%202025-12-24-13-05-0.mp4"}], subs:[]}},
+  {id:"sintel", title:"Sintel", type:"movie", year:2010, rating:7.4, dur:"14m", genres:["Animation","Fantasy"], hue:210, desc:"A young loner crosses a harsh, beautiful wasteland searching for the baby dragon she once rescued. A Blender Foundation open movie (CC-BY); plays in-app.", stream:{sources:[{label:"HD", src:"https://archive.org/download/Sintel/sintel-2048-stereo.mp4"},{label:"SD · 512kb", src:"https://archive.org/download/Sintel/sintel-2048-stereo_512kb.mp4"}], subs:[]}},
+  {id:"bigbuckbunny", title:"Big Buck Bunny", type:"movie", year:2008, rating:6.5, dur:"10m", genres:["Animation","Comedy"], hue:95, desc:"A gentle giant of a rabbit finally snaps after one prank too many from the forest's rodent bullies. A Blender Foundation open movie (CC-BY); plays in-app.", stream:{sources:[{label:"720p", src:"https://archive.org/download/BigBuckBunny_124/Content/big_buck_bunny_720p_surround.mp4"}], subs:[]}},
+  {id:"elephantsdream", title:"Elephants Dream", type:"movie", year:2006, rating:5.6, dur:"11m", genres:["Animation","Sci-Fi"], hue:260, desc:"Two travelers explore the infinite, dreamlike Machine — the first film made entirely with open-source tools. A Blender Foundation open movie (CC-BY); plays in-app.", stream:{sources:[{label:"HD", src:"https://archive.org/download/ElephantsDream/ed_hd.mp4"},{label:"SD · 512kb", src:"https://archive.org/download/ElephantsDream/ed_hd_512kb.mp4"}], subs:[]}}
+];
+
+var state = { type:"all", genre:"all", q:"", watchlist:{}, progress:{}, downloads:{}, cycleOffset:0, cycleDay:0 };
+var displayOrder = [];
+var current = null;
+
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+function where(q){ return "https://www.google.com/search?q=" + encodeURIComponent("where to watch " + q + " legally streaming"); }
+function posterStyle(item){
+  var h = item.hue;
+  return "background:linear-gradient(155deg, hsl("+h+",62%,42%) 0%, hsl("+((h+40)%360)+",58%,24%) 58%, hsl("+((h+80)%360)+",45%,13%) 100%);color:#fff";
+}
+function typeLabel(t){ return t==="movie" ? "MOVIE" : t==="series" ? "TV SHOW" : "ANIME"; }
+
+function toast(msg){
+  var t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(t._h); t._h = setTimeout(function(){ t.classList.remove("show"); }, 2400);
+}
+
+function cardHTML(item){
+  var inWl = state.watchlist[item.id];
+  var prog = state.progress[item.id];
+  return '<button class="card" type="button" data-open="'+item.id+'" aria-label="'+esc(item.title)+'">'
+    + '<div class="poster" style="'+posterStyle(item)+'">'
+    + '<span class="badge">'+typeLabel(item.type)+'</span>'
+    + '<span class="glyph" aria-hidden="true">'+esc(item.title.charAt(0))+'</span>'
+    + '<span class="pt">'+esc(item.title)+'</span>'
+    + '<span class="pg">'+esc(item.genres.join(" · "))+'</span>'
+    + '</div>'
+    + '<div class="card-info"><div class="t">'+esc(item.title)+(inWl ? ' <span style="color:var(--accent)" aria-hidden="true">♥</span>' : '')+'</div>'
+    + '<div class="m"><span>'+item.year+'</span><span class="star">★ '+(item.rating ? item.rating.toFixed(1) : "—")+'</span><span>'+esc(item.dur)+'</span>'+(item.stream ? '<span style="color:var(--good);font-weight:700">▶ Watch in-app</span>' : '')+'</div>'
+    + (prog ? '<div class="prog" aria-hidden="true"><i style="width:'+prog+'%"></i></div>' : '')
+    + '</div></button>';
+}
+
+function filtered(){
+  var list = CATALOG.filter(function(it){
+    if(state.type==="watchlist" && !state.watchlist[it.id]) return false;
+    if(state.type!=="all" && state.type!=="watchlist" && it.type!==state.type) return false;
+    if(state.genre!=="all" && it.genres.indexOf(state.genre)===-1) return false;
+    if(state.q && it.title.toLowerCase().indexOf(state.q)===-1 && it.genres.join(" ").toLowerCase().indexOf(state.q)===-1) return false;
+    return true;
+  });
+  list.sort(function(a,b){ return displayOrder.indexOf(a.id) - displayOrder.indexOf(b.id); });
+  return list;
+}
+
+function render(){
+  var list = filtered();
+  $("grid").innerHTML = list.map(cardHTML).join("");
+  $("noResults").classList.toggle("hidden", list.length>0);
+  $("catalogCount").textContent = list.length + (list.length===1 ? " title" : " titles");
+  $("catalogTitle").firstChild.textContent =
+    state.type==="watchlist" ? "My Watchlist " :
+    state.type==="movie" ? "Movies " :
+    state.type==="series" ? "TV Shows " :
+    state.type==="anime" ? "Anime " : "Trending now ";
+  var wl = Object.keys(state.watchlist).length;
+  $("wlCount").textContent = wl;
+
+  var cont = CATALOG.filter(function(it){ return state.progress[it.id]; });
+  $("continueSection").classList.toggle("hidden", cont.length===0);
+  $("continueGrid").innerHTML = cont.map(cardHTML).join("");
+
+  renderDownloads();
+  document.querySelectorAll("[data-open]").forEach(function(el){
+    el.addEventListener("click", function(){ openSheet(el.getAttribute("data-open")); });
+  });
+}
+
+function renderDownloads(){
+  var ids = Object.keys(state.downloads);
+  if(!ids.length){
+    $("dlList").innerHTML = '<div class="empty" style="border:0;padding:6px 0;background:none">Queue is empty — open any title and tap “Queue download”.</div>';
+    return;
+  }
+  $("dlList").innerHTML = ids.map(function(id){
+    var it = CATALOG.find(function(x){ return x.id===id; });
+    var p = state.downloads[id];
+    return '<div class="dl-item"><div style="display:flex;justify-content:space-between;gap:10px"><span><strong>'+esc(it.title)+'</strong> <span style="color:var(--muted)">· '+esc($("quality").value)+'</span></span><span style="font-family:\'JetBrains Mono\',monospace">'+(p>=100 ? "Done ✓" : p+"%")+'</span></div><div class="prog"><i style="width:'+p+'%"></i></div></div>';
+  }).join("");
+}
+
+function openSheet(id){
+  var it = CATALOG.find(function(x){ return x.id===id; });
+  if(!it) return;
+  current = it;
+  $("sheetTitle").textContent = it.title;
+  $("sheetArt").style.cssText = posterStyle(it);
+  $("sheetMeta").innerHTML = '<b>'+typeLabel(it.type)+'</b><b class="star">★ '+(it.rating ? it.rating.toFixed(1) : "—")+'</b><b>'+it.year+'</b><b>'+esc(it.dur)+'</b><b>'+esc(it.genres.join(" · "))+'</b>';
+  $("sheetDesc").textContent = it.desc;
+  $("sheetWatchNow").classList.toggle("hidden", !it.stream);
+  $("sheetWhere").href = where(it.title);
+  $("sheetWatch").textContent = state.watchlist[it.id] ? "♥ In Watchlist — tap to remove" : "♥ Add to Watchlist";
+  $("overlay").classList.add("open");
+}
+function closeSheet(){ $("overlay").classList.remove("open"); }
+
+/* Daily rotation — the trending order and the featured pick reshuffle on a
+   day cycle. Watchlist, progress and downloads live in state and are never
+   touched by a rotation, so an update never clears the user's choices. */
+function dayNumber(){ return Math.floor(Date.now()/86400000); }
+function seededRandom(seed){ var s = (seed>>>0) || 1; return function(){ s = (s + 0x6D2B79F5)>>>0; var t = s; t = Math.imul(t ^ (t>>>15), t | 1); t ^= t + Math.imul(t ^ (t>>>7), t | 61); return ((t ^ (t>>>14))>>>0)/4294967296; }; }
+function computeRotation(){
+  var rnd = seededRandom(dayNumber() + state.cycleOffset);
+  var arr = CATALOG.slice();
+  for(var i=arr.length-1;i>0;i--){ var j = Math.floor(rnd()*(i+1)); var tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp; }
+  displayOrder = arr.map(function(x){ return x.id; });
+}
+function featuredPick(){
+  for(var i=0;i<displayOrder.length;i++){
+    var it = CATALOG.find(function(x){ return x.id===displayOrder[i]; });
+    if(it && it.rating > 0) return it;
+  }
+  return CATALOG[0];
+}
+var heroItem = null;
+function setHero(it){
+  heroItem = it;
+  $("heroTitle").textContent = it.title;
+  $("heroDesc").textContent = it.desc;
+  $("heroMeta").innerHTML = '<b class="star">★ '+(it.rating ? it.rating.toFixed(1) : "—")+'</b><b>'+it.year+'</b><b>'+esc(it.dur)+'</b><b>'+esc(it.genres.join(" · "))+'</b>';
+  $("heroWatch").classList.toggle("hidden", !it.stream);
+}
+$("heroWatch").addEventListener("click", function(){ if(heroItem) openPlayer(heroItem.id); });
+$("heroAdd").addEventListener("click", function(){ if(heroItem) toggleWatch(heroItem.id); });
+$("heroDetails").addEventListener("click", function(){ if(heroItem) openSheet(heroItem.id); });
+
+function updateCycleInfo(){
+  var el = $("cycleInfo"); if(!el) return;
+  var now = new Date();
+  var ms = (new Date(now.getFullYear(), now.getMonth(), now.getDate()+1, 0, 0, 0)) - now;
+  var h = Math.floor(ms/3600000), m = Math.floor((ms%3600000)/60000);
+  var dateStr = now.toLocaleDateString(undefined, {weekday:"short", month:"short", day:"numeric"});
+  el.textContent = "⟳ Cycle: " + dateStr + " · next refresh in " + h + "h " + (m<10 ? "0" : "") + m + "m · updates never clear your Watchlist";
+}
+function applyRotation(announce){
+  computeRotation();
+  setHero(featuredPick());
+  render();
+  updateCycleInfo();
+  if(announce){
+    var n = Object.keys(state.watchlist).length;
+    toast("Picks updated — your Watchlist is kept (" + n + " saved)");
+  }
+}
+$("btnRefresh").addEventListener("click", function(){ state.cycleOffset++; applyRotation(true); });
+setInterval(function(){
+  if(dayNumber() !== state.cycleDay){
+    state.cycleDay = dayNumber(); state.cycleOffset = 0;
+    applyRotation(false);
+    toast("New day — fresh picks loaded. Your Watchlist is unchanged.");
+  }
+  updateCycleInfo();
+}, 30000);
+
+function toggleWatch(id){
+  if(state.watchlist[id]){ delete state.watchlist[id]; toast("Removed from Watchlist"); }
+  else { state.watchlist[id] = true; toast("Added to Watchlist ♥"); }
+  if(current && current.id===id) $("sheetWatch").textContent = state.watchlist[id] ? "♥ In Watchlist — tap to remove" : "♥ Add to Watchlist";
+  render();
+}
+
+$("sheetWatch").addEventListener("click", function(){ if(current) toggleWatch(current.id); });
+$("sheetPlay").addEventListener("click", function(){
+  if(!current) return;
+  if(!state.progress[current.id]) state.progress[current.id] = 12;
+  else state.progress[current.id] = Math.min(96, state.progress[current.id] + 24);
+  toast("Watching: " + current.title + " — " + state.progress[current.id] + "% in");
+  render();
+});
+$("sheetDl").addEventListener("click", function(){
+  if(!current) return;
+  if(state.downloads[current.id] !== undefined){ toast("Already in your download queue"); return; }
+  state.downloads[current.id] = 0;
+  toast("Queued: " + current.title);
+  render();
+  var iv = setInterval(function(){
+    state.downloads[current.id] = Math.min(100, (state.downloads[current.id]||0) + 7);
+    renderDownloads();
+    if(state.downloads[current.id] >= 100){ clearInterval(iv); toast("Download ready: " + current.title); }
+  }, 420);
+});
+$("btnClose").addEventListener("click", closeSheet);
+$("overlay").addEventListener("click", function(e){ if(e.target === $("overlay")) closeSheet(); });
+document.addEventListener("keydown", function(e){ if(e.key === "Escape"){ closeSheet(); closePlayer(); } });
+$("sheetWatchNow").addEventListener("click", function(){ if(current) openPlayer(current.id); });
+
+/* In-app player — public-domain / open-licensed streams from the Internet Archive.
+   Playback never leaves the app; quality switches keep the playhead position,
+   and watching feeds the same progress state as Continue Watching. */
+var playerItem = null;
+var pendingFraction = 0, pendingSeekSec = -1, pendingPlay = false;
+function fmtTime(s){
+  if(!isFinite(s) || s < 0) s = 0;
+  s = Math.floor(s);
+  var h = Math.floor(s/3600), m = Math.floor((s%3600)/60), sec = s%60;
+  return (h ? h + ":" + (m<10 ? "0" : "") : "") + m + ":" + (sec<10 ? "0" : "") + sec;
+}
+function buildSubs(it){
+  var v = $("playerVideo"), sel = $("subsSel");
+  Array.prototype.slice.call(v.querySelectorAll("track")).forEach(function(t){ t.remove(); });
+  var subs = (it.stream && it.stream.subs) || [];
+  if(!subs.length){
+    sel.innerHTML = '<option value="-1">No subtitles available</option>';
+    sel.disabled = true;
+    return;
+  }
+  sel.disabled = false;
+  sel.innerHTML = '<option value="-1">Off</option>' + subs.map(function(s, i){ return '<option value="'+i+'">'+esc(s.label)+'</option>'; }).join("");
+  subs.forEach(function(s){
+    var tr = document.createElement("track");
+    tr.kind = "subtitles"; tr.label = s.label; tr.srclang = s.lang || "en"; tr.src = s.src;
+    v.appendChild(tr);
+  });
+  var def = $("swSubs").checked ? 0 : -1;
+  sel.value = String(def);
+  applySubs(def);
+}
+function applySubs(idx){
+  var v = $("playerVideo");
+  for(var i=0;i<v.textTracks.length;i++){ v.textTracks[i].mode = (i === idx) ? "showing" : "disabled"; }
+}
+function setSource(idx, atSec, playAfter){
+  var v = $("playerVideo");
+  pendingSeekSec = atSec || 0;
+  pendingPlay = !!playAfter;
+  v.src = playerItem.stream.sources[idx].src;
+  v.load();
+}
+function openPlayer(id){
+  var it = CATALOG.find(function(x){ return x.id===id; });
+  if(!it || !it.stream) return;
+  playerItem = it;
+  closeSheet();
+  $("playerTitle").textContent = it.title;
+  $("qualitySel").innerHTML = it.stream.sources.map(function(s, i){ return '<option value="'+i+'">'+esc(s.label)+'</option>'; }).join("");
+  buildSubs(it);
+  var p = state.progress[it.id] || 0;
+  pendingFraction = (p > 2 && p < 95) ? p/100 : 0;
+  pendingSeekSec = -1; pendingPlay = true;
+  $("playerNote").textContent = "Now playing inside the app — streamed free and legally from the Internet Archive (" + (it.year < 1970 ? "public domain" : "open-licensed, CC-BY") + "). Pick quality or subtitles below the video; ⛶ goes fullscreen. Your place is saved to Continue Watching.";
+  $("playerOverlay").classList.add("open");
+  var v = $("playerVideo");
+  v.src = it.stream.sources[0].src;
+  v.load();
+}
+function closePlayer(){
+  var v = $("playerVideo");
+  if(!$("playerOverlay").classList.contains("open")) return;
+  try{ v.pause(); }catch(e){}
+  v.removeAttribute("src");
+  v.load();
+  $("playerOverlay").classList.remove("open");
+  if(document.fullscreenElement && document.exitFullscreen) document.exitFullscreen();
+}
+(function wirePlayer(){
+  var v = $("playerVideo");
+  v.addEventListener("loadedmetadata", function(){
+    if(pendingFraction){ v.currentTime = pendingFraction * v.duration; pendingFraction = 0; }
+    else if(pendingSeekSec >= 0){ v.currentTime = pendingSeekSec; pendingSeekSec = -1; }
+    if(pendingPlay){ pendingPlay = false; var pr = v.play(); if(pr && pr.catch) pr.catch(function(){}); }
+    $("playerTime").textContent = fmtTime(v.currentTime) + " / " + fmtTime(v.duration);
+  });
+  v.addEventListener("timeupdate", function(){
+    $("playerTime").textContent = fmtTime(v.currentTime) + " / " + fmtTime(v.duration);
+    if(v.duration) $("playerSeek").value = Math.round(v.currentTime / v.duration * 1000);
+    if(playerItem && v.duration){
+      var pct = Math.min(99, Math.floor(v.currentTime / v.duration * 100));
+      if(state.progress[playerItem.id] !== pct){ state.progress[playerItem.id] = pct; render(); }
+    }
+  });
+  v.addEventListener("play", function(){ $("btnPlayPause").textContent = "❚❚"; });
+  v.addEventListener("pause", function(){ $("btnPlayPause").textContent = "▶"; });
+  v.addEventListener("ended", function(){ $("btnPlayPause").textContent = "▶"; });
+  v.addEventListener("click", function(){ if(v.paused) v.play(); else v.pause(); });
+  $("btnPlayPause").addEventListener("click", function(){ if(v.paused) v.play(); else v.pause(); });
+  $("playerSeek").addEventListener("input", function(e){
+    if(v.duration) v.currentTime = v.duration * (parseInt(e.target.value, 10) / 1000);
+  });
+  $("qualitySel").addEventListener("change", function(e){
+    if(!playerItem) return;
+    setSource(parseInt(e.target.value, 10), v.currentTime, !v.paused);
+    toast("Quality: " + e.target.options[e.target.selectedIndex].text);
+  });
+  $("subsSel").addEventListener("change", function(e){ applySubs(parseInt(e.target.value, 10)); });
+  $("btnFullscreen").addEventListener("click", function(){
+    var st = $("playerStage");
+    if(document.fullscreenElement){ if(document.exitFullscreen) document.exitFullscreen(); }
+    else if(st.requestFullscreen){ st.requestFullscreen(); }
+  });
+  $("btnPlayerClose").addEventListener("click", closePlayer);
+  $("playerOverlay").addEventListener("click", function(e){ if(e.target === $("playerOverlay")) closePlayer(); });
+})();
+
+/* Filters */
+document.querySelectorAll(".tab").forEach(function(tab){
+  tab.addEventListener("click", function(){
+    document.querySelectorAll(".tab").forEach(function(t){ t.classList.remove("on"); });
+    tab.classList.add("on");
+    state.type = tab.getAttribute("data-type");
+    render();
+  });
+});
+$("btnWatchlistTop").addEventListener("click", function(){
+  document.querySelectorAll(".tab").forEach(function(t){ t.classList.toggle("on", t.getAttribute("data-type")==="watchlist"); });
+  state.type = "watchlist"; render();
+  window.scrollTo({top: document.getElementById("catalogTitle").offsetTop - 90, behavior:"smooth"});
+});
+$("q").addEventListener("input", function(e){ state.q = e.target.value.trim().toLowerCase(); render(); });
+
+(function buildGenres(){
+  var set = {};
+  CATALOG.forEach(function(it){ it.genres.forEach(function(g){ set[g]=true; }); });
+  var genres = ["all"].concat(Object.keys(set).sort());
+  $("genreChips").innerHTML = genres.map(function(g){
+    return '<button class="chip'+(g==="all" ? " on" : "")+'" type="button" data-genre="'+esc(g)+'">'+(g==="all" ? "All genres" : esc(g))+'</button>';
+  }).join("");
+  document.querySelectorAll("[data-genre]").forEach(function(ch){
+    ch.addEventListener("click", function(){
+      document.querySelectorAll("[data-genre]").forEach(function(c){ c.classList.remove("on"); });
+      ch.classList.add("on"); state.genre = ch.getAttribute("data-genre"); render();
+    });
+  });
+})();
+
+/* Settings toasts */
+[["swAds","Ads & trackers blocking"],["swSubs","Subtitles by default"],["swAuto","Autoplay next episode"]].forEach(function(pair){
+  $(pair[0]).addEventListener("change", function(e){ toast(pair[1] + (e.target.checked ? " ON" : " OFF")); });
+});
+$("quality").addEventListener("change", function(e){ toast("Quality: " + e.target.value); });
+
+/* Git helpers */
+$("btnDownload").addEventListener("click", function(){
+  var html = "<!doctype html>\n" + document.documentElement.outerHTML;
+  var blob = new Blob([html], {type:"text/html"});
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = "index.html";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+  toast("Downloaded — drop it in your repo as index.html");
+});
+$("btnCopyReadme").addEventListener("click", function(){
+  var txt = "# Streaming App\n\nMy own ad-free streaming hub for movies, TV & anime — browse, search, watchlist, trailers & where-to-watch.\n\n## Run it\nOpen `index.html` in a browser, or enable GitHub Pages (Settings → Pages → deploy from branch) and it goes live as-is. No build step, no backend.\n";
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(function(){ toast("README snippet copied"); }, function(){ toast("Copy blocked — long-press to copy manually"); });
+  } else { toast("Clipboard unavailable in this view"); }
+});
+
+state.cycleDay = dayNumber();
+computeRotation();
+setHero(featuredPick());
+updateCycleInfo();
+render();
+</script>
+</body>
+</html>
