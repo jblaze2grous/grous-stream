@@ -87,6 +87,8 @@
 
   .empty{border:1px dashed var(--line);border-radius:var(--radius);padding:20px;color:var(--muted);font-size:14px;background:var(--card)}
   .hidden{display:none !important}
+  .why-note{border:1px solid var(--line);background:var(--card2);border-radius:10px;padding:12px 14px;font-size:13.5px;color:var(--muted);line-height:1.55;margin-top:14px}
+  .why-note strong{color:var(--text)}
 
   /* Panels */
   .panels{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
@@ -188,6 +190,7 @@
     <button class="tab" data-type="series" type="button">TV Shows</button>
     <button class="tab" data-type="anime" type="button">Anime</button>
     <button class="tab" data-type="watchlist" type="button">My Watchlist</button>
+    <button class="tab" id="tabStream" type="button" aria-pressed="false">▶ In-app only</button>
   </nav>
   <div class="genres" id="genreChips" aria-label="Genre filter"></div>
 
@@ -200,13 +203,21 @@
   <!-- CATALOG -->
   <section>
     <h2 class="sec" id="catalogTitle">Trending now <small id="catalogCount"></small></h2>
-    <p class="sub">Tap any title for details and where to watch it legally. Titles marked ▶ Watch in-app are public-domain or open-licensed and play right here in the built-in player. No popups, no fake download buttons, no trackers — the whole point of this build.</p>
+    <p class="sub"><span id="streamCount"></span>Tap any title for details. Titles marked ▶ Watch in-app are public-domain or open-licensed and play right here in the built-in player — every one that can legally be added, is in. The modern hits are still under copyright, so no app can legally stream them for free; those open where they're streaming instead. No popups, no fake download buttons, no trackers — the whole point of this build.</p>
     <div class="cyclebar">
       <span id="cycleInfo">⟳ Picks refresh daily</span>
       <button class="btn-small" id="btnRefresh" type="button">↻ Update picks now</button>
     </div>
     <div class="grid" id="grid"></div>
     <div class="empty hidden" id="noResults">Nothing matches that search. Try a different title or clear the genre filter.</div>
+  </section>
+
+  <!-- WHY NOT EVERYTHING PLAYS IN-APP -->
+  <section class="panel" style="margin-top:14px" aria-labelledby="whyH">
+    <h3 id="whyH">Why don't the rest play right here?</h3>
+    <p>Because of copyright — not a missing button. A stream can only be built into GrousStream when the work itself is free to share: public domain, or released under an open license. This update pushed that as far as it legally goes — the in-app player jumped from 10 titles to 26, adding Night of the Living Dead, Metropolis, Chaplin, Keaton, classic horror, an animated feature, and full TV episodes.</p>
+    <p>The rest — Dune: Part Two, Breaking Bad, Frieren, the other modern hits — are still under copyright, and the studios license them out one service at a time: Netflix, Max, Crunchyroll and the rest pay for the exclusive right to stream them. There is no legal feed to pull into this app, and the sites that offer one anyway are running pirate streams — illegal, and usually wrapped in the popups, fake buttons, and trackers this app exists to avoid. So for those titles GrousStream does the most it legally can: one tap on “Where to watch” opens the legal services carrying it, and it stays in your Watchlist either way.</p>
+    <button class="btn-small accent" id="btnWhyFilter" type="button">▶ Show only titles that play in-app</button>
   </section>
 
   <!-- DOWNLOADS + SETTINGS -->
@@ -240,7 +251,7 @@
   </section>
 
   <footer>
-    Your version of the Streambert idea — a clean, private front-end for finding movies, TV, and anime. Titles marked ▶ Watch in-app stream public-domain and open-licensed films from the Internet Archive and play inside this app; “Where to watch” opens a legal-availability search for everything else. This app doesn't host or pirate streams. Catalog ratings and years are listed for discovery; artwork is original typographic art, not studio posters.
+    Your version of the Streambert idea — a clean, private front-end for finding movies, TV, and anime. Titles marked ▶ Watch in-app stream public-domain and open-licensed films and episodes from the Internet Archive and play inside this app — 26 titles and counting. Everything else is still under copyright: it can't legally stream inside any free app, so “Where to watch” opens a legal-availability search for it instead. This app doesn't host or pirate streams. Catalog ratings and years are listed for discovery; artwork is original typographic art, not studio posters.
   </footer>
 </div>
 
@@ -254,6 +265,7 @@
     <div class="sheet-body">
       <div class="meta" id="sheetMeta"></div>
       <p id="sheetDesc"></p>
+      <div class="why-note hidden" id="sheetStreamNote"></div>
       <div class="sheet-cta">
         <button class="btn-play hidden" id="sheetWatchNow" type="button">▶ Watch now</button>
         <a class="btn-small" id="sheetWhere" href="#" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none;min-height:44px">Where to watch ↗</a>
@@ -328,10 +340,26 @@ var CATALOG = [
   {id:"triptothemoon", title:"A Trip to the Moon", type:"movie", year:1902, rating:8.2, dur:"13m", genres:["Sci-Fi","Fantasy"], hue:200, desc:"Georges Méliès' 1902 landmark: astronomers fire themselves to the Moon in a cannon shell and meet its inhabitants. The first sci-fi film. Public domain; plays in-app.", stream:{sources:[{label:"HD", src:"https://archive.org/download/a-trip-to-the-moon-1902-2025-12-24-13-05-0/A%20Trip%20to%20the%20Moon%201902%202025-12-24-13-05-0.mp4"}], subs:[]}},
   {id:"sintel", title:"Sintel", type:"movie", year:2010, rating:7.4, dur:"14m", genres:["Animation","Fantasy"], hue:210, desc:"A young loner crosses a harsh, beautiful wasteland searching for the baby dragon she once rescued. A Blender Foundation open movie (CC-BY); plays in-app.", stream:{sources:[{label:"HD", src:"https://archive.org/download/Sintel/sintel-2048-stereo.mp4"},{label:"SD · 512kb", src:"https://archive.org/download/Sintel/sintel-2048-stereo_512kb.mp4"}], subs:[]}},
   {id:"bigbuckbunny", title:"Big Buck Bunny", type:"movie", year:2008, rating:6.5, dur:"10m", genres:["Animation","Comedy"], hue:95, desc:"A gentle giant of a rabbit finally snaps after one prank too many from the forest's rodent bullies. A Blender Foundation open movie (CC-BY); plays in-app.", stream:{sources:[{label:"720p", src:"https://archive.org/download/BigBuckBunny_124/Content/big_buck_bunny_720p_surround.mp4"}], subs:[]}},
-  {id:"elephantsdream", title:"Elephants Dream", type:"movie", year:2006, rating:5.6, dur:"11m", genres:["Animation","Sci-Fi"], hue:260, desc:"Two travelers explore the infinite, dreamlike Machine — the first film made entirely with open-source tools. A Blender Foundation open movie (CC-BY); plays in-app.", stream:{sources:[{label:"HD", src:"https://archive.org/download/ElephantsDream/ed_hd.mp4"},{label:"SD · 512kb", src:"https://archive.org/download/ElephantsDream/ed_hd_512kb.mp4"}], subs:[]}}
+  {id:"elephantsdream", title:"Elephants Dream", type:"movie", year:2006, rating:5.6, dur:"11m", genres:["Animation","Sci-Fi"], hue:260, desc:"Two travelers explore the infinite, dreamlike Machine — the first film made entirely with open-source tools. A Blender Foundation open movie (CC-BY); plays in-app.", stream:{sources:[{label:"HD", src:"https://archive.org/download/ElephantsDream/ed_hd.mp4"},{label:"SD · 512kb", src:"https://archive.org/download/ElephantsDream/ed_hd_512kb.mp4"}], subs:[]}},
+  {id:"nightlivingdead", title:"Night of the Living Dead", type:"movie", year:1968, rating:7.8, dur:"1h 36m", genres:["Horror"], hue:100, desc:"George A. Romero's original zombie nightmare: strangers barricade themselves in a farmhouse as the dead rise outside. It slipped into the public domain on release — and changed horror forever. Plays in-app.", stream:{sources:[{label:"720p", src:"https://archive.org/download/night-of-the-living-dead-1968-720p/Night%20of%20the%20Living%20Dead%20(1968)%20720p.mp4"}], subs:[]}},
+  {id:"metropolis", title:"Metropolis", type:"movie", year:1927, rating:8.3, dur:"2h 33m", genres:["Sci-Fi","Drama"], hue:210, desc:"Fritz Lang's towering vision of a future city split between thinkers and workers — the blueprint for a century of sci-fi. Public domain; plays in-app.", stream:{sources:[{label:"HD", src:"https://archive.org/download/metropolis-1927-trans-humanism-movie/Metropolis%20%2C%201927%20TransHumanism%20Movie.mp4"}], subs:[]}},
+  {id:"caligari", title:"The Cabinet of Dr. Caligari", type:"movie", year:1920, rating:8.0, dur:"1h 7m", genres:["Horror","Fantasy"], hue:265, desc:"A hypnotist, a sleepwalking killer, and sets painted like a nightmare — the German Expressionist landmark that invented the twist ending. Public domain; plays in-app.", stream:{sources:[{label:"HD", src:"https://archive.org/download/the-cabinet-of-dr-caligari/The%20Cabinet%20Of%20Dr%20Caligari.mp4"}], subs:[]}},
+  {id:"phantomopera", title:"The Phantom of the Opera", type:"movie", year:1925, rating:7.5, dur:"1h 33m", genres:["Horror","Romance"], hue:290, desc:"Lon Chaney's unmasking beneath the Paris Opera House is still one of the great shock scenes in film history. Public domain; plays in-app.", stream:{sources:[{label:"HD", src:"https://archive.org/download/ThePhantomOfTheOpera_201612/The%20Phantom%20of%20the%20Opera.mp4"}], subs:[]}},
+  {id:"goldrush", title:"The Gold Rush", type:"movie", year:1925, rating:8.1, dur:"1h 35m", genres:["Comedy","Adventure"], hue:40, desc:"Chaplin's Little Tramp prospects in the Klondike — home of the famous bread-roll dance and a boiled-shoe dinner. The film Chaplin most wanted to be remembered for. Public domain; plays in-app.", stream:{sources:[{label:"HD", src:"https://archive.org/download/the-gold-rush-film-1925/The-Gold-Rush-1925.mp4"}], subs:[]}},
+  {id:"potemkin", title:"Battleship Potemkin", type:"movie", year:1925, rating:7.9, dur:"1h 15m", genres:["Drama","History"], hue:355, desc:"Eisenstein's account of the 1905 mutiny — the Odessa Steps sequence alone rewired how movies are edited. Public domain; plays in-app.", stream:{sources:[{label:"HD", src:"https://archive.org/download/BattleshipPotemkin1925/Battleship%20Potemkin%20(1925).mp4"}], subs:[]}},
+  {id:"safetylast", title:"Safety Last!", type:"movie", year:1923, rating:8.1, dur:"1h 10m", genres:["Comedy","Romance"], hue:50, desc:"Harold Lloyd climbs a skyscraper for love and money — and hangs off a clock face in silent comedy's most famous image. Public domain; plays in-app.", stream:{sources:[{label:"HD", src:"https://archive.org/download/safety-last-1923_202610/Safety%20Last!%20(1923).mp4"}], subs:[]}},
+  {id:"sherlockjr", title:"Sherlock Jr.", type:"movie", year:1924, rating:8.2, dur:"45m", genres:["Comedy","Action"], hue:35, desc:"Buster Keaton plays a projectionist who dreams himself into the movie he's showing — a film-within-a-film stunt showcase a century ahead of its time. Public domain; plays in-app.", stream:{sources:[{label:"720p", src:"https://archive.org/download/sherlock-jr-1924-restored-720p-hd/sherlock%20jr-1924-restored-720p-hd.mp4"}], subs:[]}},
+  {id:"carnivalofsouls", title:"Carnival of Souls", type:"movie", year:1962, rating:7.0, dur:"1h 18m", genres:["Horror","Mystery"], hue:230, desc:"After a car crash, a woman is drawn to an abandoned carnival — and a ghoulish stranger who keeps appearing. The dreamlike indie that inspired David Lynch. Public domain; plays in-app.", stream:{sources:[{label:"HD", src:"https://archive.org/download/carnival_of_souls/carnival_of_souls.mp4"},{label:"SD · 512kb", src:"https://archive.org/download/carnival_of_souls/carnival_of_souls_512kb.mp4"}], subs:[]}},
+  {id:"littleshop", title:"The Little Shop of Horrors", type:"movie", year:1960, rating:6.4, dur:"1h 12m", genres:["Horror","Comedy"], hue:130, desc:"Roger Corman's two-day shoot: a skid-row florist feeds a talking plant that keeps demanding more. Yes, that's a young Jack Nicholson in the dentist scene. Public domain; plays in-app.", stream:{sources:[{label:"HD", src:"https://archive.org/download/The_Little_Shop_of_Horrors_60/The_Little_Shop_of_Horrors_60.mp4"}], subs:[]}},
+  {id:"lastmanonearth", title:"The Last Man on Earth", type:"movie", year:1964, rating:6.8, dur:"1h 26m", genres:["Horror","Sci-Fi"], hue:160, desc:"Vincent Price is the lone survivor of a plague that turned everyone else into vampires — the first, starkest adaptation of I Am Legend. Public domain; plays in-app.", stream:{sources:[{label:"HD", src:"https://archive.org/download/the-last-man-on-earth-1964_202409/The%20Last%20Man%20On%20Earth%201964.mp4"}], subs:[]}},
+  {id:"bucketofblood", title:"A Bucket of Blood", type:"movie", year:1959, rating:6.5, dur:"1h 6m", genres:["Horror","Comedy"], hue:15, desc:"A beatnik busboy becomes an art-world sensation by sculpting what he kills — Corman's pitch-black satire of art and fame. Public domain; plays in-app.", stream:{sources:[{label:"HD", src:"https://archive.org/download/a-bucket-of-blood-1959/A%20Bucket%20of%20Blood%20(1959).mp4"}], subs:[]}},
+  {id:"sitasings", title:"Sita Sings the Blues", type:"anime", year:2008, rating:7.6, dur:"1h 22m", genres:["Animation","Romance"], hue:20, desc:"Nina Paley's dazzling animated retelling of the Ramayana, set to 1920s jazz — released free to the world under a Creative Commons license. Plays in-app.", stream:{sources:[{label:"HD", src:"https://archive.org/download/SitaSingsTheBlues_201812/Sita%20Sings%20the%20Blues.mp4"}], subs:[]}},
+  {id:"onestepbeyond", title:"One Step Beyond", type:"series", year:1959, rating:7.8, dur:"3 Seasons", genres:["Fantasy","Mystery"], hue:245, desc:"The eerie anthology that predates The Twilight Zone — tales of premonitions, hauntings, and the unexplained. The Season 1 episode 'Legacy of Love' plays in-app.", stream:{sources:[{label:"HD", src:"https://archive.org/download/OneStepBeyondLegacyOfLove/One%20Step%20Beyond%20-%20Legacy%20Of%20Love.mp4"}], subs:[], note:"Playing the Season 1 episode “Legacy of Love” inside the app — this show's early episodes are public domain and stream free from the Internet Archive."}},
+  {id:"beverlyhillbillies", title:"The Beverly Hillbillies", type:"series", year:1962, rating:7.2, dur:"9 Seasons", genres:["Comedy","Family"], hue:95, desc:"The Clampetts strike oil and move to Beverly Hills — the pilot episode, 'The Clampetts Strike Oil,' is public domain and plays in-app.", stream:{sources:[{label:"HD", src:"https://archive.org/download/thebeverlyhillbilliestheclampettsstrikeoilhq/The%20Beverly%20Hillbillies%20-%20The%20Clampetts%20Strike%20Oil%20HQ.mp4"}], subs:[], note:"Playing the pilot episode “The Clampetts Strike Oil” inside the app — the show's early episodes are public domain and stream free from the Internet Archive."}},
+  {id:"dragnet", title:"Dragnet", type:"series", year:1951, rating:7.5, dur:"8 Seasons", genres:["Crime","Drama"], hue:220, desc:"'Just the facts.' Jack Webb's Sgt. Joe Friday defined the police procedural. The Season 1 episode 'The Big Cast' is public domain and plays in-app.", stream:{sources:[{label:"HD", src:"https://archive.org/download/Dragnet1951/Dragnet/Season%201/Dragnet%20(1951)%20-%20S01E05%20-%20The%20Big%20Cast.mp4"}], subs:[], note:"Playing the Season 1 episode “The Big Cast” inside the app — this show's early episodes are public domain and stream free from the Internet Archive."}}
 ];
 
-var state = { type:"all", genre:"all", q:"", watchlist:{}, progress:{}, downloads:{}, cycleOffset:0, cycleDay:0 };
+var state = { type:"all", genre:"all", q:"", streamOnly:false, watchlist:{}, progress:{}, downloads:{}, cycleOffset:0, cycleDay:0 };
 var displayOrder = [];
 var current = null;
 
@@ -370,6 +398,7 @@ function filtered(){
     if(state.type==="watchlist" && !state.watchlist[it.id]) return false;
     if(state.type!=="all" && state.type!=="watchlist" && it.type!==state.type) return false;
     if(state.genre!=="all" && it.genres.indexOf(state.genre)===-1) return false;
+    if(state.streamOnly && !it.stream) return false;
     if(state.q && it.title.toLowerCase().indexOf(state.q)===-1 && it.genres.join(" ").toLowerCase().indexOf(state.q)===-1) return false;
     return true;
   });
@@ -389,6 +418,11 @@ function render(){
     state.type==="anime" ? "Anime " : "Trending now ";
   var wl = Object.keys(state.watchlist).length;
   $("wlCount").textContent = wl;
+  var scEl = $("streamCount");
+  if(scEl){
+    var sc = CATALOG.filter(function(x){ return x.stream; }).length;
+    scEl.textContent = sc + " of " + CATALOG.length + " titles play in-app · ";
+  }
 
   var cont = CATALOG.filter(function(it){ return state.progress[it.id]; });
   $("continueSection").classList.toggle("hidden", cont.length===0);
@@ -422,6 +456,16 @@ function openSheet(id){
   $("sheetMeta").innerHTML = '<b>'+typeLabel(it.type)+'</b><b class="star">★ '+(it.rating ? it.rating.toFixed(1) : "—")+'</b><b>'+it.year+'</b><b>'+esc(it.dur)+'</b><b>'+esc(it.genres.join(" · "))+'</b>';
   $("sheetDesc").textContent = it.desc;
   $("sheetWatchNow").classList.toggle("hidden", !it.stream);
+  var sn = $("sheetStreamNote");
+  if(!it.stream){
+    sn.innerHTML = "<strong>Still under copyright — can't play in-app.</strong> This title streams only on the services that license it, and there is no legal free feed to pull into this app. Tap “Where to watch ↗” to open it legally; it stays in your Watchlist either way.";
+    sn.classList.remove("hidden");
+  } else if(it.stream.note){
+    sn.textContent = it.stream.note;
+    sn.classList.remove("hidden");
+  } else {
+    sn.classList.add("hidden");
+  }
   $("sheetWhere").href = where(it.title);
   $("sheetWatch").textContent = state.watchlist[it.id] ? "♥ In Watchlist — tap to remove" : "♥ Add to Watchlist";
   $("overlay").classList.add("open");
@@ -571,7 +615,7 @@ function openPlayer(id){
   var p = state.progress[it.id] || 0;
   pendingFraction = (p > 2 && p < 95) ? p/100 : 0;
   pendingSeekSec = -1; pendingPlay = true;
-  $("playerNote").textContent = "Now playing inside the app — streamed free and legally from the Internet Archive (" + (it.year < 1970 ? "public domain" : "open-licensed, CC-BY") + "). Pick quality or subtitles below the video; ⛶ goes fullscreen. Your place is saved to Continue Watching.";
+  $("playerNote").textContent = (it.stream.note ? it.stream.note + " " : "Now playing inside the app — streamed free and legally from the Internet Archive (" + (it.year < 1970 ? "public domain" : "open-licensed, Creative Commons") + "). ") + "Pick quality or subtitles below the video; ⛶ goes fullscreen. Your place is saved to Continue Watching.";
   $("playerOverlay").classList.add("open");
   var v = $("playerVideo");
   v.src = it.stream.sources[0].src;
@@ -626,20 +670,34 @@ function closePlayer(){
 })();
 
 /* Filters */
-document.querySelectorAll(".tab").forEach(function(tab){
+document.querySelectorAll(".tab[data-type]").forEach(function(tab){
   tab.addEventListener("click", function(){
-    document.querySelectorAll(".tab").forEach(function(t){ t.classList.remove("on"); });
+    document.querySelectorAll(".tab[data-type]").forEach(function(t){ t.classList.remove("on"); });
     tab.classList.add("on");
     state.type = tab.getAttribute("data-type");
     render();
   });
 });
 $("btnWatchlistTop").addEventListener("click", function(){
-  document.querySelectorAll(".tab").forEach(function(t){ t.classList.toggle("on", t.getAttribute("data-type")==="watchlist"); });
+  document.querySelectorAll(".tab[data-type]").forEach(function(t){ t.classList.toggle("on", t.getAttribute("data-type")==="watchlist"); });
   state.type = "watchlist"; render();
   window.scrollTo({top: document.getElementById("catalogTitle").offsetTop - 90, behavior:"smooth"});
 });
 $("q").addEventListener("input", function(e){ state.q = e.target.value.trim().toLowerCase(); render(); });
+
+/* "In-app only" filter — shows just the titles that stream in the built-in player */
+function setStreamOnly(on){
+  state.streamOnly = on;
+  var t = $("tabStream");
+  t.classList.toggle("on", on);
+  t.setAttribute("aria-pressed", on ? "true" : "false");
+  render();
+}
+$("tabStream").addEventListener("click", function(){ setStreamOnly(!state.streamOnly); });
+$("btnWhyFilter").addEventListener("click", function(){
+  setStreamOnly(true);
+  window.scrollTo({top: document.getElementById("catalogTitle").offsetTop - 90, behavior:"smooth"});
+});
 
 (function buildGenres(){
   var set = {};

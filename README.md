@@ -6,7 +6,7 @@ Ad-free streaming hub for movies, TV, and anime. Grous's own version of Streambe
 
 - Browse and search, with Movies / TV / Anime tabs and genre filters
 - Daily rotating picks: the hero and trending order reshuffle at midnight, with a live countdown and an "Update picks now" button. Your watchlist, Continue Watching progress, and download queue are never cleared by a rotation.
-- Watch in-app: 10 public-domain / open-licensed films play right inside the app (His Girl Friday, Charade, Nosferatu, The General, House on Haunted Hill, Plan 9, A Trip to the Moon, Sintel, Big Buck Bunny, Elephants Dream), streamed from the Internet Archive. No trips to another site to watch.
+- Watch in-app: 26 of 50 titles play right inside the app, streamed from the Internet Archive — public-domain / open-licensed films (His Girl Friday, Charade, Nosferatu, The General, House on Haunted Hill, Plan 9, A Trip to the Moon, Sintel, Big Buck Bunny, Elephants Dream, Night of the Living Dead, Metropolis, The Cabinet of Dr. Caligari, The Phantom of the Opera, The Gold Rush, Battleship Potemkin, Safety Last!, Sherlock Jr., Carnival of Souls, The Little Shop of Horrors, The Last Man on Earth, A Bucket of Blood, Sita Sings the Blues) plus full public-domain TV episodes (One Step Beyond, The Beverly Hillbillies, Dragnet). No trips to another site to watch. The other 24 titles are still under copyright with no legal free stream, so they link out to Where to Watch — the app says so plainly.
 - Built-in player: play/pause, seek, quality switcher, fullscreen, subtitles control. Watching feeds Continue Watching and resumes where you left off.
 - Watchlist, download queue, and privacy / playback settings (ad & tracker blocking, subtitles by default, quality).
 
