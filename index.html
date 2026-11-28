@@ -115,6 +115,13 @@
   .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
   .panel h3{margin:0 0 4px;font-size:15.5px}
   .panel p{margin:0 0 12px;color:var(--muted);font-size:13.5px;line-height:1.5}
+  .about{margin:0 0 12px}
+  .about summary{cursor:pointer;color:var(--muted);font-size:13.5px;line-height:1.5;list-style:none}
+  .about summary::-webkit-details-marker{display:none}
+  .about summary::before{content:"▸ ";color:var(--faint)}
+  .about[open ] summary::before{content:"▾ "}
+  .about p{margin:12px 0 0}
+  .about p:last-child{margin-bottom:0}
   .rowline{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
   .rowline:first-of-type{border-top:0}
   .switch{position:relative;width:48px;height:28px;flex:none}
@@ -195,8 +202,10 @@
   <!-- YOUTUBE / MY CREATORS -->
   <section class="panel" style="margin-top:14px" aria-labelledby="ytH">
     <h3 id="ytH">▶ Your creators — YouTube</h3>
+    <details class="about"><summary>About this app</summary>
     <p>The latest uploads from creators who post full-length films free and legally — on YouTube. Filter by creator, or show only the uploads that play in the built-in player. The rest play right here too, inside each platform's <strong style="color:var(--text)">official embedded player</strong> — badged <strong style="color:var(--text)">“Plays with ads”</strong> before you tap. The player is served exactly as the platform serves it: their ads run, the creator gets paid, and if an ad is skippable on the platform, its own Skip button is right there working — this app never strips ads out and never blocks the skip.</p>
     <p>Sign in with Google and this feed becomes yours: GrousStream pulls the channels you subscribe to and lines up their most recent uploads, newest first — filter by creator with the chips below. Sign-in runs through Google's own popup (this page never sees your password), asks only for read-only access to your YouTube account, and your sign-in is remembered in this browser — the access token and its expiry are stored in local storage, with your subscription feed cached there too, so a reload doesn't sign you out. Sign out clears all of it. Until you sign in, the starter creator list below stays up.</p>
+    </details>
     <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
       <button class="btn-small accent" id="btnYtSignIn" type="button">Sign in with YouTube</button>
       <button class="btn-small hidden" id="btnYtRefresh" type="button">↻ Refresh my feed</button>
